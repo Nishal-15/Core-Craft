@@ -17,7 +17,7 @@ export function Packages({ index = "06", headingAs = "h2" }: { index?: string; h
           as={headingAs}
           title={
             <>
-              Clear scope. <em className="italic">Fixed quotes.</em>
+              Clear scope. <em>Fixed quotes.</em>
             </>
           }
           intro="Start from a package; we tailor it after a free audit and confirm a fixed price before any work begins."
@@ -32,9 +32,9 @@ export function Packages({ index = "06", headingAs = "h2" }: { index?: string; h
                   }`}
                 >
                   <p className="spec">{String(i + 1).padStart(2, "0")} / {p.forWho}</p>
-                  <h3 className="mt-5 font-display text-3xl">{p.name}</h3>
+                  <h3 className="mt-5 font-display text-2xl">{p.name}</h3>
                   <p className="mt-6 flex items-baseline gap-2">
-                    <span className="font-display text-3xl">{p.price}</span>
+                    <span className="font-display text-2xl font-semibold tabular-nums">{p.price}</span>
                     <span className="text-sm text-muted">{p.priceNote}</span>
                   </p>
                   <ul className="mt-6 flex-1 space-y-3 border-t border-line pt-5">

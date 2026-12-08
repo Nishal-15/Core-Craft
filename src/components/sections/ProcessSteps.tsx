@@ -21,7 +21,7 @@ export function ProcessSteps({ index = "05", headingAs = "h2" }: { index?: strin
           as={headingAs}
           title={
             <>
-              Audit. Design. Build. <em className="italic">Optimise.</em>
+              Audit. Design. Build. <em>Optimise.</em>
             </>
           }
         />
@@ -50,7 +50,7 @@ export function ProcessSteps({ index = "05", headingAs = "h2" }: { index?: strin
                 <p className="spec">
                   {s.index} / {s.name}
                 </p>
-                <h3 className="mt-3 font-display text-[1.375rem] leading-tight">{s.title}</h3>
+                <h3 className="mt-3 font-display text-[1.25rem] leading-tight">{s.title}</h3>
                 <p className="mt-2 text-[0.9375rem] text-muted">{s.body}</p>
                 <ul className="mt-4 flex flex-wrap gap-2" aria-label={`${s.name} outputs`}>
                   {s.outputs.map((o) => (

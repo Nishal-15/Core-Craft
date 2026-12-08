@@ -36,7 +36,7 @@ export default function PackagesPage() {
         crumbs={[{ name: "Packages", path: "/packages" }]}
         title={
           <>
-            How much does a website <em className="italic">cost?</em>
+            How much does a website <em>cost?</em>
           </>
         }
         intro={
@@ -67,7 +67,7 @@ export default function PackagesPage() {
           </div>
         </div>
       </section>
-      <Faq items={pricingFaqs} index="03" title={<>Pricing <em className="italic">questions</em></>} />
+      <Faq items={pricingFaqs} index="03" title={<>Pricing <em>questions</em></>} />
       <FinalCta />
     </>
   );

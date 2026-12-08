@@ -19,7 +19,7 @@ export default function ProcessPage() {
         crumbs={[{ name: "Process", path: "/process" }]}
         title={
           <>
-            How do we <em className="italic">work?</em>
+            How do we <em>work?</em>
           </>
         }
         intro={

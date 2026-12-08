@@ -15,7 +15,7 @@ export function WorkGallery() {
           id="work-title"
           title={
             <>
-              Real clients. <em className="italic">Live sites.</em>
+              Real clients. <em>Live sites.</em>
             </>
           }
         />

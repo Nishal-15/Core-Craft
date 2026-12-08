@@ -23,9 +23,9 @@ export function Hero() {
             <SplitReveal
               as="h1"
               id="hero-title"
-              className="max-w-[14ch] text-[length:var(--text-display-lg)] leading-[0.95] tracking-[-0.03em]"
+              className="max-w-[14ch] text-[length:var(--text-display-lg)] "
             >
-              Websites and online stores that <em className="italic">rank on Google</em> and get <em className="italic text-accent">cited by AI</em>.
+              Websites and online stores that <em>rank on Google</em> and get <em className="text-accent">cited by AI</em>.
             </SplitReveal>
             <FadeIn delay={0.3}>
               <p className="mt-6 max-w-md text-base text-fg/85 md:mt-8 md:text-lg">

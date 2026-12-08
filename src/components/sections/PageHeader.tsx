@@ -31,7 +31,7 @@ export function PageHeader({ label, title, intro, crumbs, children }: { label: s
           </ol>
         </nav>
         <p className="spec mb-6">{label}</p>
-        <SplitReveal as="h1" className="max-w-[18ch] text-[length:var(--text-display-lg)] leading-[0.95] tracking-[-0.03em]">
+        <SplitReveal as="h1" className="max-w-[18ch] text-[length:var(--text-display-lg)] ">
           {title}
         </SplitReveal>
         {intro && (

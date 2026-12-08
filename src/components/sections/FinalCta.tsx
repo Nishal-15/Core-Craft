@@ -9,8 +9,8 @@ export function FinalCta() {
       <CtaGlow />
       <div className="container-grid relative">
         <p className="spec mb-6">Next / Your project</p>
-        <SplitReveal as="h2" id="cta-title" className="max-w-[16ch] text-[length:var(--text-display-xl)] leading-[0.92] tracking-[-0.035em]">
-          Let&apos;s build something <em className="italic">worth finding.</em>
+        <SplitReveal as="h2" id="cta-title" className="max-w-[16ch] text-[length:var(--text-display-xl)] ">
+          Let&apos;s build something <em>worth finding.</em>
         </SplitReveal>
         <div className="mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <p className="max-w-md text-base text-fg/85 md:text-lg">

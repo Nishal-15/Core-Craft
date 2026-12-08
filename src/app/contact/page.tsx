@@ -21,7 +21,7 @@ export default function ContactPage() {
         crumbs={[{ name: "Contact", path: "/contact" }]}
         title={
           <>
-            Let&apos;s talk about <em className="italic">your site.</em>
+            Let&apos;s talk about <em>your site.</em>
           </>
         }
         intro={
@@ -38,14 +38,14 @@ export default function ContactPage() {
             <aside className="col-span-12 space-y-10 lg:col-span-4">
               <div>
                 <p className="spec mb-3">Email</p>
-                <a href={`mailto:${siteConfig.email}`} className="link-underline font-display text-[1.6rem] leading-tight sm:text-3xl">
+                <a href={`mailto:${siteConfig.email}`} className="link-underline font-display text-[1.25rem] font-medium leading-tight sm:text-2xl">
                   {siteConfig.email}
                 </a>
               </div>
               {phoneHref && (
                 <div>
                   <p className="spec mb-3">Phone</p>
-                  <a href={phoneHref} className="link-underline font-display text-[1.6rem] leading-tight sm:text-3xl">
+                  <a href={phoneHref} className="link-underline font-display text-[1.25rem] font-medium leading-tight sm:text-2xl">
                     {siteConfig.phone}
                   </a>
                 </div>

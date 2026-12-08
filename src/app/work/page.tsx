@@ -24,7 +24,7 @@ export default function WorkPage() {
         crumbs={[{ name: "Work", path: "/work" }]}
         title={
           <>
-            Work we&apos;ve <em className="italic">shipped.</em>
+            Work we&apos;ve <em>shipped.</em>
           </>
         }
         intro={<p>Two live portfolio websites and an online store in progress. Every project was designed, built or deployed by the two of us.</p>}

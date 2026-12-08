@@ -21,7 +21,7 @@ export default function InsightsPage() {
         crumbs={[{ name: "Insights", path: "/insights" }]}
         title={
           <>
-            Notes on being <em className="italic">found.</em>
+            Notes on being <em>found.</em>
           </>
         }
         intro={<p>Short, plain-English guides on websites, SEO and GEO. Written by the two of us, for business owners.</p>}
@@ -37,7 +37,7 @@ export default function InsightsPage() {
                     <time dateTime={a.date}>{formatDate(a.date)}</time> · {a.readingMinutes} min
                   </p>
                   <div className="md:col-span-8">
-                    <h2 className="font-display text-[clamp(2rem,4vw,3.5rem)] transition-transform duration-[800ms] ease-[var(--ease-machined)] group-hover:translate-x-2">
+                    <h2 className="font-display text-[clamp(1.5rem,3vw,2.5rem)] transition-transform duration-[800ms] ease-[var(--ease-machined)] group-hover:translate-x-2">
                       {a.title}
                     </h2>
                     <p className="mt-4 max-w-2xl text-muted">{a.description}</p>

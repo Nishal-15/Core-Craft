@@ -74,7 +74,7 @@ export function ProjectPoster({ project, number, headingLevel = 3, className = "
             <PosterIcon slug={project.slug} />
           </div>
           <div className="absolute inset-x-0 bottom-0 p-5">
-            <p className="font-display text-[2.25rem] leading-[0.95] tracking-[-0.02em]">{project.client}</p>
+            <p className="font-display text-[1.75rem] font-semibold leading-[1.05] tracking-[-0.025em]">{project.client}</p>
             <p className="mt-2 text-[0.6875rem] uppercase tracking-[0.14em] text-white/75">{project.caption}<span className="sr-only">, case study</span></p>
           </div>
           <span aria-hidden="true" className="poster-pill absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white px-4 py-2 text-sm font-medium text-[#121212]">
@@ -92,7 +92,7 @@ export function ProjectPoster({ project, number, headingLevel = 3, className = "
             {timelineLabel(project)}
           </span>
         </div>
-        <H className="font-display text-[1.25rem] leading-tight">{project.title}</H>
+        <H className="font-display text-[1.125rem] font-semibold leading-tight">{project.title}</H>
         <p className="line-clamp-2 text-[0.9375rem] text-muted">{project.summary}</p>
         <ProjectLink project={project} />
       </div>

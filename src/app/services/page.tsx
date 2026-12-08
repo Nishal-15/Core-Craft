@@ -26,7 +26,7 @@ export default function ServicesPage() {
         crumbs={[{ name: "Services", path: "/services" }]}
         title={
           <>
-            What do we <em className="italic">build?</em>
+            What do we <em>build?</em>
           </>
         }
         intro={
@@ -44,7 +44,7 @@ export default function ServicesPage() {
                 <FadeIn>
                   <Link href={`/services/${s.slug}`} className="group grid gap-4 py-10 md:grid-cols-12 md:items-center md:gap-8 md:py-14">
                     <span className="spec md:col-span-2">{s.index} / Service</span>
-                    <h2 className="font-display text-[clamp(2.75rem,6vw,5.5rem)] transition-transform duration-[800ms] ease-[var(--ease-machined)] group-hover:translate-x-3 md:col-span-5">
+                    <h2 className="font-display text-[clamp(2.25rem,4.8vw,4.25rem)] transition-transform duration-[800ms] ease-[var(--ease-machined)] group-hover:translate-x-3 md:col-span-5">
                       {s.name}
                     </h2>
                     <p className="text-muted md:col-span-4">{s.definition}</p>

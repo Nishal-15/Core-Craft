@@ -26,7 +26,7 @@ export function CaseBanner({ project, headingLevel = "p" }: { project: Project; 
         className="relative flex h-[clamp(200px,26vw,340px)] flex-col items-center justify-center px-6 text-center"
         style={{ background: `linear-gradient(180deg, ${palette.tints[project.slug] ?? palette.line} 0%, color-mix(in srgb, ${palette.tints[project.slug] ?? palette.line} 35%, var(--c-card)) 55%, var(--c-card) 100%)` }}
       >
-        <Tag data-banner-name className="font-display text-[clamp(2.5rem,7vw,5.5rem)] leading-[0.9] tracking-[-0.03em] text-fg">
+        <Tag data-banner-name className="font-display text-[clamp(2rem,5.2vw,4rem)] leading-[1.02] text-fg">
           {project.client}
         </Tag>
         <p className="spec mt-4 text-fg/80">{project.caption}</p>

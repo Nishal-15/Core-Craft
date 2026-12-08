@@ -128,7 +128,7 @@ export function ContactForm() {
       <div id="audit-form" role="status" className="rounded-[24px] border border-line bg-card p-8 md:p-12">
         <p className="spec mb-4">Message sent</p>
         <h2 className="text-[length:var(--text-display-sm)]">
-          Thank you, <em className="italic">{fields.name.split(" ")[0]}.</em>
+          Thank you, <em>{fields.name.split(" ")[0]}.</em>
         </h2>
         <p className="mt-4 max-w-lg text-lg text-fg/85">
           We&apos;ve got your message and will reply to {fields.email} personally. If it&apos;s urgent, email us at{" "}
@@ -158,7 +158,7 @@ export function ContactForm() {
   return (
     <div id="audit-form" className="scroll-mt-28">
       <h2 className="mb-2 text-[length:var(--text-display-sm)]">
-        Request a free audit <em className="italic">or start a project</em>
+        Request a free audit <em>or start a project</em>
       </h2>
       <p className="mb-8 text-muted">All fields except website are required.</p>
 

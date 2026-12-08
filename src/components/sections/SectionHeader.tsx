@@ -1,4 +1,4 @@
-/** SectionHeader: drawn hairline, spec label, display heading with italic accent. */
+/** SectionHeader: drawn hairline, spec label, display heading with muted two-tone accent. */
 import type { ReactNode } from "react";
 import { DrawLine } from "@/components/motion/DrawLine";
 import { SplitReveal } from "@/components/motion/SplitReveal";

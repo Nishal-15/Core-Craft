@@ -64,7 +64,7 @@ export default async function CaseStudyPage({ params }: Props) {
               <CaseMetaRow project={p} />
               <div className="grid gap-12 md:grid-cols-[1.2fr_1fr] md:gap-12">
                 <div>
-                  <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)]">{p.title}</h2>
+                  <h2 className="font-display text-[clamp(1.5rem,2.4vw,2rem)]">{p.title}</h2>
                   <p className="mt-4 max-w-xl text-base text-fg/85 md:text-lg">{p.summary}</p>
                   <div className="mt-8">
                     <CasePrimaryAction project={p} />

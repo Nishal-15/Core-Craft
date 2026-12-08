@@ -3,7 +3,7 @@
  * the preloader, header/footer, smooth scroll and route transitions.
  */
 import type { Metadata, Viewport } from "next";
-import { Geist, Instrument_Serif } from "next/font/google";
+import { Schibsted_Grotesk, Allura } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { siteConfig } from "@/site.config";
@@ -17,14 +17,14 @@ import { RouteTransition } from "@/components/layout/RouteTransition";
 import { Preloader } from "@/components/layout/Preloader";
 
 // Self-hosted, subset woff2 with size-adjusted fallbacks (no layout shift).
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
-const instrument = Instrument_Serif({
+const schibsted = Schibsted_Grotesk({
   subsets: ["latin"],
-  weight: "400",
   style: ["normal", "italic"],
-  variable: "--font-instrument",
+  variable: "--font-schibsted",
   display: "swap",
 });
+// Signature face for the preloader name reveal only.
+const allura = Allura({ subsets: ["latin"], weight: "400", variable: "--font-signature", display: "block" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -57,7 +57,7 @@ const beacon = process.env.NEXT_PUBLIC_CF_BEACON_TOKEN;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" data-theme={siteConfig.theme} className={`${geist.variable} ${instrument.variable}`} suppressHydrationWarning>
+    <html lang="en-IN" data-theme={siteConfig.theme} className={`${schibsted.variable} ${allura.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <noscript>

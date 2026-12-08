@@ -152,7 +152,7 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </section>
 
-      <Faq items={s.faqs} index="05" title={<>{s.name}: <em className="italic">common questions</em></>} />
+      <Faq items={s.faqs} index="05" title={<>{s.name}: <em>common questions</em></>} />
 
       {/* Internal links to the other services */}
       <nav aria-label="Other services" className="relative z-10 pb-20">
@@ -162,7 +162,7 @@ export default async function ServicePage({ params }: Props) {
             {others.map((o) => (
               <li key={o.slug}>
                 <Link href={`/services/${o.slug}`} className="group flex items-center justify-between rounded-[16px] border border-line bg-card px-6 py-5 hover:border-muted/50">
-                  <span className="font-display text-3xl">{o.name}</span>
+                  <span className="font-display text-2xl font-semibold">{o.name}</span>
                   <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
                 </Link>
               </li>

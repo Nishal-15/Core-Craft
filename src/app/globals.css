@@ -21,15 +21,16 @@
 }
 
 @theme {
-  --font-display: var(--font-instrument), "Instrument Serif Fallback", Georgia, serif;
-  --font-sans: var(--font-geist), "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  /* One family (Schibsted Grotesk): display = heavier weight, tighter tracking. */
+  --font-display: var(--font-schibsted), "Schibsted Grotesk Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-schibsted), "Schibsted Grotesk Fallback", ui-sans-serif, system-ui, sans-serif;
 
   --ease-machined: cubic-bezier(0.65, 0, 0.35, 1);
 
-  --text-display-xl: clamp(2.75rem, 6vw, 5.5rem);
-  --text-display-lg: clamp(2.5rem, 5vw, 4.5rem);
-  --text-display-md: clamp(2rem, 3.4vw, 3rem);
-  --text-display-sm: clamp(1.5rem, 2.2vw, 1.875rem);
+  --text-display-xl: clamp(2.25rem, 4.8vw, 4.25rem);
+  --text-display-lg: clamp(2rem, 4vw, 3.5rem);
+  --text-display-md: clamp(1.625rem, 2.7vw, 2.375rem);
+  --text-display-sm: clamp(1.25rem, 1.8vw, 1.5rem);
 }
 
 /* Theme: paper (default). Warm paper, crimson accent, black bands. */
@@ -114,10 +115,15 @@
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    font-weight: 400;
-    line-height: 0.98;
-    letter-spacing: -0.02em;
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
     text-wrap: balance;
+  }
+  /* Two-tone emphasis in headings: upright, muted. `text-accent` (utilities layer) still wins. */
+  :is(h1, h2, h3, h4, .font-display) em {
+    font-style: normal;
+    color: var(--c-muted);
   }
   p { text-wrap: pretty; }
   ::selection { background: var(--c-accent); color: var(--c-on-accent); }
@@ -149,7 +155,7 @@ html.lenis, html.lenis body { height: auto; }
     column-gap: clamp(1rem, 2vw, 2rem);
   }
 
-  /* Small Geist "spec-sheet" label, e.g. 01 / AUDIT */
+  /* Small "spec-sheet" label, e.g. 01 / AUDIT */
   .spec {
     font-family: var(--font-sans);
     font-size: 0.75rem;
@@ -215,15 +221,15 @@ html.lenis, html.lenis body { height: auto; }
   /* Rich text (MDX articles, long copy) */
   .prose-cc { color: var(--c-fg); font-size: 1.0625rem; line-height: 1.75; }
   .prose-cc > * + * { margin-top: 1.25em; }
-  .prose-cc h2 { font-size: var(--text-display-sm); margin-top: 2.25em; line-height: 1.05; }
-  .prose-cc h3 { font-size: 1.5rem; margin-top: 1.75em; line-height: 1.15; }
+  .prose-cc h2 { font-size: var(--text-display-sm); margin-top: 2.25em; line-height: 1.15; }
+  .prose-cc h3 { font-size: 1.25rem; margin-top: 1.75em; line-height: 1.25; }
   .prose-cc a { color: var(--c-fg); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--c-accent); }
   .prose-cc ul { list-style: none; padding: 0; }
   .prose-cc ul li { position: relative; padding-left: 1.5rem; }
   .prose-cc ul li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 0.75rem; height: 1px; background: var(--c-muted); }
   .prose-cc ol { list-style: decimal; padding-left: 1.25rem; }
   .prose-cc strong { font-weight: 600; }
-  .prose-cc blockquote { border-left: 1px solid var(--c-accent); padding-left: 1.25rem; font-family: var(--font-display); font-size: 1.6rem; line-height: 1.25; }
+  .prose-cc blockquote { border-left: 1px solid var(--c-accent); padding-left: 1.25rem; font-family: var(--font-display); font-weight: 500; font-size: 1.3rem; line-height: 1.4; letter-spacing: -0.015em; }
   .prose-cc table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
   .prose-cc th, .prose-cc td { text-align: left; padding: 0.75rem 0.75rem 0.75rem 0; border-bottom: 1px solid var(--c-line); vertical-align: top; }
   .prose-cc th { color: var(--c-muted); font-weight: 500; }
@@ -277,6 +283,7 @@ html.cc-no-preload .preloader { display: none !important; }
 /* Outlined numeral peeking out behind the poster's left edge. */
 .poster-numeral {
   font-family: var(--font-display);
+  font-weight: 600;
   line-height: 0.8;
   color: transparent;
   -webkit-text-stroke: 1.5px var(--c-line);

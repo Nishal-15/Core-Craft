@@ -66,7 +66,7 @@ export default async function ArticlePage({ params }: Props) {
             <p className="spec mb-6">Keep reading</p>
             {others.map((o) => (
               <Link key={o.slug} href={`/insights/${o.slug}`} className="group flex items-end justify-between gap-6">
-                <span className="font-display text-[clamp(2rem,4vw,3.5rem)] leading-tight">{o.title}</span>
+                <span className="font-display text-[clamp(1.5rem,3vw,2.5rem)] leading-tight">{o.title}</span>
                 <ArrowRight className="h-6 w-6 shrink-0 transition-transform group-hover:translate-x-1" />
               </Link>
             ))}

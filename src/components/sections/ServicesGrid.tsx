@@ -17,7 +17,7 @@ export function ServicesGrid({ index = "02" }: { index?: string }) {
           id="services-title"
           title={
             <>
-              Four services. <em className="italic">One standard.</em>
+              Four services. <em>One standard.</em>
             </>
           }
           intro="Every project gets the same fundamentals: fast pages, clean structure, and content written so search engines and AI assistants can understand it."
@@ -39,7 +39,7 @@ export function ServicesGrid({ index = "02" }: { index?: string }) {
                         </span>
                       </div>
                       <div>
-                        <h3 className="font-display text-[clamp(1.5rem,2.2vw,2rem)]">{s.name}</h3>
+                        <h3 className="font-display text-[clamp(1.25rem,1.8vw,1.625rem)]">{s.name}</h3>
                         <p className="mt-3 max-w-md text-muted">{s.card}</p>
                       </div>
                     </Link>

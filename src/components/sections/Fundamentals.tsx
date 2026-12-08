@@ -71,7 +71,7 @@ export function Fundamentals({ index = "04" }: { index?: string }) {
           id="fundamentals-title"
           title={
             <>
-              Every site ships with <em className="italic">strong fundamentals.</em>
+              Every site ships with <em>strong fundamentals.</em>
             </>
           }
         />

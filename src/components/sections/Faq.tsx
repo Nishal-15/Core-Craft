@@ -15,7 +15,7 @@ export function Faq({ items, index = "07", title }: { items: FaqItem[]; index?: 
           index={index}
           label="FAQ"
           id="faq-title"
-          title={title ?? <>Questions, <em className="italic">answered plainly.</em></>}
+          title={title ?? <>Questions, <em>answered plainly.</em></>}
         />
         <div className="grid-12">
           <div className="col-span-12 border-t border-line md:col-span-9 md:col-start-4">

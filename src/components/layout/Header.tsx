@@ -101,7 +101,7 @@ export function Header() {
           <ul className="space-y-1">
             {[{ label: "Home", href: "/" }, ...siteConfig.nav, { label: "Contact", href: "/contact" }].map((item, i) => (
               <li key={item.href} className="border-b border-line">
-                <Link href={item.href} className="flex items-baseline justify-between py-4 font-display text-4xl">
+                <Link href={item.href} className="flex items-baseline justify-between py-4 font-display text-3xl">
                   {item.label}
                   <span className="spec">{String(i + 1).padStart(2, "0")}</span>
                 </Link>
