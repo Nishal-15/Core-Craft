@@ -1,0 +1,292 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   Core Craft design tokens.
+   Tailwind utilities (bg-base, text-fg, bg-accent…) point at CSS variables,
+   and each theme sets the variables. Values mirror src/lib/themes.ts.
+   `.band` = the inverse (black) footer + CTA band.
+   ───────────────────────────────────────────────────────────── */
+@theme inline {
+  --color-base: var(--c-base);
+  --color-fg: var(--c-fg);
+  --color-card: var(--c-card);
+  --color-line: var(--c-line);
+  --color-muted: var(--c-muted);
+  --color-accent: var(--c-accent);           /* buttons, large accents */
+  --color-accent-text: var(--c-accent-text); /* small accent text only */
+  --color-on-accent: var(--c-on-accent);
+  --color-warn: var(--c-warn);               /* form errors: amber, never red */
+  --color-live: var(--c-live);
+  --color-ongoing: var(--c-ongoing);
+}
+
+@theme {
+  --font-display: var(--font-instrument), "Instrument Serif Fallback", Georgia, serif;
+  --font-sans: var(--font-geist), "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-machined: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --text-display-xl: clamp(2.75rem, 6vw, 5.5rem);
+  --text-display-lg: clamp(2.5rem, 5vw, 4.5rem);
+  --text-display-md: clamp(2rem, 3.4vw, 3rem);
+  --text-display-sm: clamp(1.5rem, 2.2vw, 1.875rem);
+}
+
+/* Theme: paper (default). Warm paper, crimson accent, black bands. */
+:root, [data-theme="paper"] {
+  color-scheme: light;
+  --c-base: #f4f1ec;
+  --c-fg: #121212;
+  --c-card: #eae5dc;
+  --c-line: #d9d2c5;
+  --c-muted: #5e5a53;
+  --c-accent: #b3122a;
+  --c-accent-text: #b3122a;
+  --c-on-accent: #f4f1ec;
+  --c-warn: #8a5300;
+  --c-live: #2e8b57;
+  --c-ongoing: #c98a12;
+  --band-base: #121212;
+  --band-fg: #f4f1ec;
+  --band-card: #1b1b1b;
+  --band-line: #2e2e2e;
+  --band-muted: #a8a39b;
+  --band-accent-text: #e35a6c;
+  --band-warn: #e0a33a;
+  --glow: 18 18 18;           /* cursor-follow glow on cards (rgb) */
+}
+
+/* Theme: emerald. Deep green-black, emerald accent. */
+[data-theme="emerald"] {
+  color-scheme: dark;
+  --c-base: #0e1211;
+  --c-fg: #edebe4;
+  --c-card: #151b19;
+  --c-line: #26302d;
+  --c-muted: #9fa8a3;
+  --c-accent: #1f6f54;
+  --c-accent-text: #4fb286;
+  --c-on-accent: #edebe4;
+  --c-warn: #e0a33a;
+  --c-live: #4fb286;
+  --c-ongoing: #e0a33a;
+  --band-base: #0a0d0c;
+  --band-fg: #edebe4;
+  --band-card: #121816;
+  --band-line: #26302d;
+  --band-muted: #9fa8a3;
+  --band-accent-text: #4fb286;
+  --band-warn: #e0a33a;
+  --glow: 237 235 228;
+}
+
+/* Inverse band (footer, final CTA): every utility inside re-resolves. */
+.band {
+  color-scheme: dark;
+  --c-base: var(--band-base);
+  --c-fg: var(--band-fg);
+  --c-card: var(--band-card);
+  --c-line: var(--band-line);
+  --c-muted: var(--band-muted);
+  --c-accent-text: var(--band-accent-text);
+  --c-warn: var(--band-warn);
+  --glow: 244 241 236;
+  background: var(--c-base);
+  color: var(--c-fg);
+}
+
+/* ── Base ─────────────────────────────────────────────────── */
+@layer base {
+  html {
+    background: var(--c-base);
+    color: var(--c-fg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--c-accent); color: var(--c-on-accent); }
+
+  /* Visible, high-contrast focus everywhere (keyboard only). */
+  :focus-visible {
+    outline: 2px solid var(--c-fg);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* Lenis smooth scroll housekeeping */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+
+/* ── Components ───────────────────────────────────────────── */
+@layer components {
+  .container-grid {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  }
+  .grid-12 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2vw, 2rem);
+  }
+
+  /* Small Geist "spec-sheet" label, e.g. 01 / AUDIT */
+  .spec {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+  }
+
+  /* Hairline rule (DrawLine animates its scaleX) */
+  .hairline {
+    height: 1px;
+    background: var(--c-line);
+    transform-origin: left center;
+  }
+
+  /* Primary button: accent background, on-accent label (≥ 5:1 in both themes). */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.25rem;
+    background: var(--c-accent);
+    color: var(--c-on-accent);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    border-radius: 999px;
+    transition: transform 0.4s var(--ease-machined), background-color 0.2s var(--ease-machined);
+    will-change: transform;
+  }
+  .btn-primary:hover { transform: translateY(-1px); }
+  .btn-primary:active { transform: scale(0.97); }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.25rem;
+    border: 1px solid var(--c-line);
+    color: var(--c-fg);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    border-radius: 999px;
+    transition: border-color 0.4s var(--ease-machined), background-color 0.4s var(--ease-machined);
+  }
+  .btn-ghost:hover { border-color: var(--c-fg); background: var(--c-card); }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.4s var(--ease-machined);
+  }
+  .link-underline:hover, .link-underline:focus-visible { background-size: 100% 1px; }
+
+  /* Status chip pieces */
+  .dot { width: 0.5rem; height: 0.5rem; border-radius: 999px; display: inline-block; }
+
+  /* Rich text (MDX articles, long copy) */
+  .prose-cc { color: var(--c-fg); font-size: 1.0625rem; line-height: 1.75; }
+  .prose-cc > * + * { margin-top: 1.25em; }
+  .prose-cc h2 { font-size: var(--text-display-sm); margin-top: 2.25em; line-height: 1.05; }
+  .prose-cc h3 { font-size: 1.5rem; margin-top: 1.75em; line-height: 1.15; }
+  .prose-cc a { color: var(--c-fg); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--c-accent); }
+  .prose-cc ul { list-style: none; padding: 0; }
+  .prose-cc ul li { position: relative; padding-left: 1.5rem; }
+  .prose-cc ul li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 0.75rem; height: 1px; background: var(--c-muted); }
+  .prose-cc ol { list-style: decimal; padding-left: 1.25rem; }
+  .prose-cc strong { font-weight: 600; }
+  .prose-cc blockquote { border-left: 1px solid var(--c-accent); padding-left: 1.25rem; font-family: var(--font-display); font-size: 1.6rem; line-height: 1.25; }
+  .prose-cc table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  .prose-cc th, .prose-cc td { text-align: left; padding: 0.75rem 0.75rem 0.75rem 0; border-bottom: 1px solid var(--c-line); vertical-align: top; }
+  .prose-cc th { color: var(--c-muted); font-weight: 500; }
+}
+
+/* ── FAQ accordion: native <details>, works without JS ───── */
+.faq-item summary { list-style: none; cursor: pointer; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item .faq-icon { transition: transform 0.4s var(--ease-machined); }
+.faq-item[open] .faq-icon { transform: rotate(45deg); }
+/* Progressive enhancement: animated height where supported */
+@supports (interpolate-size: allow-keywords) {
+  .faq-item { interpolate-size: allow-keywords; }
+  .faq-item::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height 0.4s var(--ease-machined), content-visibility 0.4s allow-discrete;
+  }
+  .faq-item[open]::details-content { height: auto; }
+}
+
+/* ── Split text: lines sit in masks so they can rise into view ── */
+.split-line-mask { overflow: clip; overflow-clip-margin: 0.12em; display: block; padding-bottom: 0.04em; }
+
+/* ── Preloader: hidden without JS, on repeat visits, or with reduced motion ── */
+html.cc-no-preload .preloader { display: none !important; }
+
+/* Skip link */
+.skip-link {
+  position: absolute; left: 1rem; top: -100px; z-index: 100;
+  background: var(--c-fg); color: var(--c-base);
+  padding: 0.75rem 1rem; border-radius: 4px; font-weight: 600;
+}
+.skip-link:focus { top: 1rem; }
+
+/* ── Reduced motion: no transforms, simple fades only ─────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  .btn-primary, .btn-ghost, .faq-item .faq-icon { transition-property: opacity, background-color, border-color; }
+}
+
+/* Process timeline nodes fill as the progress line reaches them. */
+[data-process-node] { transition: background-color 0.2s var(--ease-machined); }
+[data-process-node][data-on] { background: var(--c-fg); }
+
+/* ── Work posters (ProjectPoster) ─────────────────────────── */
+/* Outlined numeral peeking out behind the poster's left edge. */
+.poster-numeral {
+  font-family: var(--font-display);
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--c-line);
+}
+/* Hover: lift + brighter border + "View details" pill. Touch/keyboard get the pill on focus. */
+.poster-face { transition: transform 0.4s var(--ease-machined), border-color 0.4s var(--ease-machined); }
+.poster-pill { opacity: 0; transition: opacity 0.3s var(--ease-machined), transform 0.3s var(--ease-machined); transform: translateY(6px); }
+.poster-link:hover .poster-face, .poster-link:focus-visible .poster-face { transform: translateY(-6px); border-color: rgba(255, 255, 255, 0.5); }
+.poster-link:hover .poster-pill, .poster-link:focus-visible .poster-pill { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  .poster-face, .poster-pill { transition-property: opacity, border-color; transform: none !important; }
+}
+
