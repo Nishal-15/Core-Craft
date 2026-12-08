@@ -22,7 +22,7 @@ export const siteConfig = {
     "Core Craft is a two-founder web studio in Coimbatore, India. We design and build portfolio websites and online stores, and make them visible on Google (SEO) and in AI answers (GEO).",
 
   /** Canonical origin, no trailing slash. Set NEXT_PUBLIC_SITE_URL before launch. */
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://core-craft.pages.dev").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://corecraftworks.pages.dev").replace(/\/$/, ""),
 
   email: "contact.corecraftworks@gmail.com",
 

@@ -78,8 +78,8 @@ For local builds, use Turnstile's test site key `1x00000000000000000000AA` as `N
 
 ```bash
 npx wrangler login                          # once
-npx wrangler pages project create core-craft --production-branch main   # once
-npm run deploy                              # = next build + wrangler pages deploy out --project-name core-craft
+npx wrangler pages project create corecraftworks --production-branch main   # once
+npm run deploy                              # = next build + wrangler pages deploy out --project-name corecraftworks
 ```
 
 Run `npm run deploy` from the project root. Wrangler uploads `out/` and bundles `./functions` automatically.

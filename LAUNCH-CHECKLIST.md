@@ -18,7 +18,7 @@
 
 ## 2. Configuration
 
-- [ ] `NEXT_PUBLIC_SITE_URL`: your real domain. It currently defaults to `https://core-craft.pages.dev`.
+- [ ] `NEXT_PUBLIC_SITE_URL`: your real domain. It currently defaults to `https://corecraftworks.pages.dev`.
 - [ ] `NEXT_PUBLIC_CONTACT_PHONE`: your mobile number (e.g. `+91 98765 43210`). Until it is set, the "Call" buttons and phone links stay hidden.
 - [ ] Cal.com: set `siteConfig.cal.link` to `"username/event-slug"`. Until then, "Book a call" goes to the form.
 - [ ] Turnstile: site key (build var) and secret (Pages secret).

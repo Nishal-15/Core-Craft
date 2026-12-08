@@ -9,7 +9,7 @@
     "preview": "npx serve out",
     "typecheck": "tsc --noEmit && tsc --noEmit -p functions",
     "pages:dev": "npm run build && wrangler pages dev out",
-    "deploy": "npm run build && wrangler pages deploy out --project-name core-craft"
+    "deploy": "npm run build && wrangler pages deploy out --project-name corecraftworks"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
