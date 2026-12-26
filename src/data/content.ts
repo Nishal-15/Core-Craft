@@ -106,7 +106,7 @@ export type Faq = { q: string; a: string };
 export const faqs: Faq[] = [
   {
     q: "What does Core Craft do?",
-    a: "We are a web design and development studio. We handle UI/UX design, build portfolio websites and online stores, and make them visible on Google (SEO) and in AI answers like ChatGPT and Perplexity (GEO).",
+    a: "We are a web design and development studio. We design and build custom websites, full-stack web apps and online stores, handle UI/UX design and ongoing maintenance, and make them visible on Google (SEO) and in AI answers like ChatGPT and Perplexity (GEO).",
   },
   {
     q: "Who will I actually work with?",

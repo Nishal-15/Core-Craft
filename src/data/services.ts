@@ -1,5 +1,5 @@
 /**
- * services.ts: the five services. Copy is written to be quotable:
+ * services.ts: the six services. Copy is written to be quotable:
  * a one-sentence definition, a summary block, and question-style headings.
  * Feeds: home cards, /services/[slug], Service JSON-LD, llms.txt.
  */
@@ -7,7 +7,7 @@
 export type ServiceFaq = { q: string; a: string };
 
 export type Service = {
-  slug: "websites" | "ecommerce" | "ui-ux-design" | "seo" | "geo";
+  slug: "websites" | "web-apps" | "ui-ux-design" | "ecommerce" | "seo" | "geo";
   index: string;
   name: string;
   /** Short label for cards and the marquee. */
@@ -32,8 +32,8 @@ export const services: Service[] = [
   {
     slug: "websites",
     index: "01",
-    name: "Portfolio Websites",
-    short: "Portfolio websites",
+    name: "Custom Websites",
+    short: "Custom websites",
     serviceType: "Website design and development",
     metaTitle: "Portfolio Website Design & Development",
     metaDescription:
@@ -93,63 +93,64 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "ecommerce",
+    slug: "web-apps",
     index: "02",
-    name: "Ecommerce Stores",
-    short: "Ecommerce stores",
-    serviceType: "Ecommerce website design and development",
-    metaTitle: "Ecommerce Website Development for Small Businesses",
+    name: "Full-Stack Web Apps",
+    short: "Full-stack web apps",
+    serviceType: "Full-stack web application development",
+    metaTitle: "Full-Stack Web Application Development",
     metaDescription:
-      "Responsive online stores with clear navigation and a smooth checkout, designed and built by Core Craft for small businesses across India.",
-    card: "Online stores with clear navigation and a checkout that works on every screen.",
+      "Custom full-stack web applications from Core Craft: dashboards, portals, booking and internal tools, with front end, back end, database and deployment.",
+    card: "Custom web applications: dashboards, portals and internal tools, from interface to database.",
     definition:
-      "An ecommerce store is a website where customers can browse your products and buy them online, on any device, without needing to call or message you.",
+      "A full-stack web app is software that runs in the browser: a front end your users interact with, backed by a server, a database and integrations that do the real work.",
     summary: [
-      { label: "What it is", value: "A custom online store for your products" },
-      { label: "Who it's for", value: "Brands and small businesses selling online" },
-      { label: "What you get", value: "Store design, product pages, cart and checkout flow" },
-      { label: "Focus", value: "Navigation, mobile shopping and product discoverability" },
+      { label: "What it is", value: "A custom web application, front end to back end" },
+      { label: "Who it's for", value: "Businesses that need more than a website: portals, dashboards, tools" },
+      { label: "What you get", value: "Interface, API, database, authentication and deployment" },
+      { label: "Built with", value: "Modern frameworks, typed code and managed cloud hosting" },
     ],
     sections: [
       {
-        q: "What does a good online store need?",
+        q: "When do you need a web app instead of a website?",
         a: [
-          "Shoppers need to find the right product quickly, trust what they see, and check out without friction. That means clear categories, honest product pages with good imagery, and a checkout that works just as well on a phone as on a laptop.",
+          "When people need to do something, not just read something: log in, manage records, book, upload, track orders or see their own data. A website informs; a web app handles a workflow.",
         ],
       },
       {
-        q: "How is a store different from a regular website?",
+        q: "How do we build it?",
         a: [
-          "A store carries more moving parts: products, variants, stock, cart, payments and order emails. We plan those flows first, then design around them, so the store stays simple for your customers and manageable for you.",
+          "We start by mapping the workflow, the users and their permissions, and the data the app has to store. Then we design the screens, build the front end and back end together, and deploy to managed hosting with backups and monitoring.",
+          "We ship in small, working milestones, so you can review real screens early instead of waiting for one big reveal.",
         ],
       },
       {
-        q: "Can people find my products on Google?",
+        q: "What happens after launch?",
         a: [
-          "We build product and category pages with search in mind: descriptive titles, product structured data, fast pages and clean URLs, so each product has a fair chance to appear in search results and AI shopping answers.",
+          "We hand over documentation and access, and stay available for fixes, improvements and new features as your needs grow.",
         ],
       },
     ],
     deliverables: [
-      "Store structure and category plan",
-      "Storefront, product and collection page design",
-      "Responsive cart and checkout flow",
-      "Product structured data and on-page SEO",
-      "Payment and order-email setup with your provider",
-      "Launch and handover",
+      "Workflow, user roles and data model plan",
+      "Interface design for every key screen",
+      "Front end and back end (API) development",
+      "Database, authentication and permissions",
+      "Integrations such as payments, email or third-party APIs",
+      "Deployment, documentation and handover",
     ],
     faqs: [
       {
-        q: "Which payment providers can you connect?",
-        a: "We work with the provider that suits your business and region. We confirm the options during the audit, based on how and where you sell.",
+        q: "What kind of web apps do you build?",
+        a: "Client portals, admin dashboards, booking and enquiry systems, internal tools and other custom business workflows that run in the browser.",
       },
       {
-        q: "Can I add products myself?",
-        a: "Yes. We set the store up so you can add and edit products, prices and stock without touching code.",
+        q: "Can you connect it to the tools we already use?",
+        a: "Usually, yes. If a tool offers an API, such as payments, email, CRM or spreadsheets, we can integrate it. We confirm feasibility during planning.",
       },
       {
-        q: "Do you work with brands across India and abroad?",
-        a: "Yes. We work with businesses across India and with international clients, remotely.",
+        q: "Will we own the code?",
+        a: "Yes. The code, data and accounts are yours, and we hand over everything needed to run and maintain the app.",
       },
     ],
   },
@@ -219,19 +220,80 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "seo",
+    slug: "ecommerce",
     index: "04",
-    name: "SEO",
-    short: "SEO",
-    serviceType: "Search engine optimisation",
-    metaTitle: "SEO Services for Small Businesses: Technical & On-Page",
+    name: "E-Commerce",
+    short: "E-commerce",
+    serviceType: "Ecommerce website design and development",
+    metaTitle: "Ecommerce Website Development for Small Businesses",
     metaDescription:
-      "Technical and on-page SEO from Core Craft: site speed, structure, structured data and content that answers real searches. For small businesses across India.",
-    card: "Technical and on-page SEO that helps the right customers find you on Google.",
+      "Responsive online stores with clear navigation and a smooth checkout, designed and built by Core Craft for small businesses across India.",
+    card: "Online stores with clear navigation and a checkout that works on every screen.",
+    definition:
+      "An ecommerce store is a website where customers can browse your products and buy them online, on any device, without needing to call or message you.",
+    summary: [
+      { label: "What it is", value: "A custom online store for your products" },
+      { label: "Who it's for", value: "Brands and small businesses selling online" },
+      { label: "What you get", value: "Store design, product pages, cart and checkout flow" },
+      { label: "Focus", value: "Navigation, mobile shopping and product discoverability" },
+    ],
+    sections: [
+      {
+        q: "What does a good online store need?",
+        a: [
+          "Shoppers need to find the right product quickly, trust what they see, and check out without friction. That means clear categories, honest product pages with good imagery, and a checkout that works just as well on a phone as on a laptop.",
+        ],
+      },
+      {
+        q: "How is a store different from a regular website?",
+        a: [
+          "A store carries more moving parts: products, variants, stock, cart, payments and order emails. We plan those flows first, then design around them, so the store stays simple for your customers and manageable for you.",
+        ],
+      },
+      {
+        q: "Can people find my products on Google?",
+        a: [
+          "We build product and category pages with search in mind: descriptive titles, product structured data, fast pages and clean URLs, so each product has a fair chance to appear in search results and AI shopping answers.",
+        ],
+      },
+    ],
+    deliverables: [
+      "Store structure and category plan",
+      "Storefront, product and collection page design",
+      "Responsive cart and checkout flow",
+      "Product structured data and on-page SEO",
+      "Payment and order-email setup with your provider",
+      "Launch and handover",
+    ],
+    faqs: [
+      {
+        q: "Which payment providers can you connect?",
+        a: "We work with the provider that suits your business and region. We confirm the options during the audit, based on how and where you sell.",
+      },
+      {
+        q: "Can I add products myself?",
+        a: "Yes. We set the store up so you can add and edit products, prices and stock without touching code.",
+      },
+      {
+        q: "Do you work with brands across India and abroad?",
+        a: "Yes. We work with businesses across India and with international clients, remotely.",
+      },
+    ],
+  },
+  {
+    slug: "seo",
+    index: "05",
+    name: "Maintenance & SEO",
+    short: "Maintenance & SEO",
+    serviceType: "Search engine optimisation",
+    metaTitle: "Website Maintenance & SEO Services: Technical & On-Page",
+    metaDescription:
+      "Website maintenance and SEO from Core Craft: updates, fixes, site speed, structure, structured data and content that answers real searches.",
+    card: "Ongoing updates and fixes, plus technical and on-page SEO that helps customers find you on Google.",
     definition:
       "SEO (search engine optimisation) is the work of making your website easy for search engines to understand and worth showing to people searching for what you offer.",
     summary: [
-      { label: "What it is", value: "Technical, on-page and content SEO" },
+      { label: "What it is", value: "Ongoing maintenance plus technical, on-page and content SEO" },
       { label: "Who it's for", value: "Businesses that want more customers from Google" },
       { label: "What you get", value: "Audit, fixes, structured data and a content plan" },
       { label: "Proof", value: "This website is built with the same practices" },
@@ -250,6 +312,12 @@ export const services: Service[] = [
         ],
       },
       {
+        q: "What does maintenance cover?",
+        a: [
+          "Content and image updates, small design changes, dependency and security updates, broken-link and error fixes, and keeping hosting, domain and SSL in order. Requests go straight to the people who built or know your site.",
+        ],
+      },
+      {
         q: "How do we show our SEO work?",
         a: [
           "We do not publish client SEO numbers we cannot stand behind. Instead, this website is our live demo: semantic HTML, structured data on every page, a sitemap, fast loading and content written as clear answers. You are welcome to inspect it.",
@@ -263,6 +331,7 @@ export const services: Service[] = [
       "Structured data (schema.org JSON-LD)",
       "Sitemap, robots and canonical setup",
       "Content plan based on real searches",
+      "Ongoing content updates, fixes and security updates",
     ],
     faqs: [
       {
@@ -281,7 +350,7 @@ export const services: Service[] = [
   },
   {
     slug: "geo",
-    index: "05",
+    index: "06",
     name: "GEO",
     short: "GEO",
     serviceType: "Generative engine optimisation",

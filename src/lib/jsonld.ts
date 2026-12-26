@@ -30,7 +30,7 @@ export function organizationLd() {
       addressCountry: siteConfig.location.countryCode,
     },
     areaServed: siteConfig.location.servedAreas,
-    knowsAbout: ["Web design", "Web development", "UI/UX design", "Ecommerce", "Search engine optimisation", "Generative engine optimisation"],
+    knowsAbout: ["Web design", "Web development", "Full-stack web applications", "UI/UX design", "Ecommerce", "Website maintenance", "Search engine optimisation", "Generative engine optimisation"],
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "sales",

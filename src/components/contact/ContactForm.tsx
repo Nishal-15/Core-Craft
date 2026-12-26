@@ -17,7 +17,7 @@ type Fields = { name: string; email: string; website: string; service: string; m
 type Errors = Partial<Record<keyof Fields | "turnstile", string>>;
 type Status = "idle" | "sending" | "sent" | "failed";
 
-const SERVICES = ["Free site audit", "Portfolio website", "Ecommerce store", "UI/UX design", "SEO", "GEO", "Not sure yet"];
+const SERVICES = ["Free site audit", "Custom website", "Full-stack web app", "UI/UX design", "E-commerce store", "Maintenance & SEO", "GEO", "Not sure yet"];
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
 
 type TurnstileApi = {

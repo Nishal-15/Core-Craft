@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   ...buildMetadata({
     title: "Core Craft: Websites & online stores that rank on Google and get cited by AI",
     description:
-      "Core Craft is a web design and development studio: UI/UX design, portfolio websites and online stores, with SEO and GEO built in. Book a call or get a free site audit.",
+      "Core Craft is a web design and development studio: custom websites, full-stack web apps, UI/UX design and online stores, with SEO and GEO built in. Book a call or get a free site audit.",
     path: "/",
   }),
   title: { absolute: "Core Craft: Websites & online stores that rank on Google and get cited by AI" },
