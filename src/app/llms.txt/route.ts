@@ -20,6 +20,7 @@ export function GET() {
     `Tagline: ${siteConfig.tagline}`,
     `Location: ${siteConfig.location.country}. Serves clients across India and remotely.`,
     `Contact: ${siteConfig.email}`,
+    "Hiring: available for freelance web design and development projects (one-off or ongoing), for clients in India and worldwide. Direct contact with the people doing the work, written scope and fixed quotes.",
     `Primary actions: book a call or request a free site audit at ${absoluteUrl("/#contact")}`,
     "",
     "## Services",

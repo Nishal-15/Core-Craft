@@ -4,6 +4,7 @@
  */
 import { meta as whatIsGeo } from "@/content/insights/what-is-geo.mdx";
 import { meta as seoVsGeo } from "@/content/insights/seo-vs-geo-for-small-businesses.mdx";
+import { meta as freelancerOrAgency } from "@/content/insights/freelancer-or-agency-for-your-website.mdx";
 
 export type ArticleMeta = {
   slug: string;
@@ -16,7 +17,7 @@ export type ArticleMeta = {
   summary: string;
 };
 
-export const articles: ArticleMeta[] = [whatIsGeo, seoVsGeo].sort((a, b) => (a.date < b.date ? 1 : -1));
+export const articles: ArticleMeta[] = [whatIsGeo, seoVsGeo, freelancerOrAgency].sort((a, b) => (a.date < b.date ? 1 : -1));
 
 export const getArticle = (slug: string) => articles.find((a) => a.slug === slug);
 

@@ -142,7 +142,7 @@ export function SelectMenu({ id, name, labelId, options, value, onChange, classN
           aria-labelledby={labelId}
           tabIndex={-1}
           data-lenis-prevent
-          className="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-30 max-h-96 overflow-y-auto rounded-[14px] border border-line bg-base p-1.5 shadow-[0_12px_32px_rgb(18_18_18/0.12)]"
+          className="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-30 max-h-96 overflow-y-auto rounded-[14px] border border-line bg-base p-1.5 shadow-[0_12px_32px_rgb(0_0_0/0.14)]"
         >
           {options.map((opt, i) => {
             const selected = opt === value;

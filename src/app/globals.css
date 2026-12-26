@@ -81,6 +81,30 @@
   --glow: 237 235 228;
 }
 
+/* Theme: ink. The dark counterpart of paper: warm charcoal, paper text, crimson accent. */
+[data-theme="ink"] {
+  color-scheme: dark;
+  --c-base: #141312;
+  --c-fg: #f1ede6;
+  --c-card: #1e1c1a;
+  --c-line: #312e2a;
+  --c-muted: #a8a299;
+  --c-accent: #c21b33;
+  --c-accent-text: #f0707f;
+  --c-on-accent: #f7f4ef;
+  --c-warn: #e0a33a;
+  --c-live: #4caf7a;
+  --c-ongoing: #e0a33a;
+  --band-base: #0c0b0a;
+  --band-fg: #f1ede6;
+  --band-card: #171513;
+  --band-line: #2a2724;
+  --band-muted: #a8a299;
+  --band-accent-text: #f0707f;
+  --band-warn: #e0a33a;
+  --glow: 241 237 230;
+}
+
 /* Inverse band (footer, final CTA): every utility inside re-resolves. */
 .band {
   color-scheme: dark;
@@ -296,3 +320,6 @@ html.cc-no-preload .preloader { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .poster-shot, .poster-pill { transition-property: opacity; transform: none !important; }
 }
+
+/* Theme switch: no colour transitions while the theme flips. */
+html.cc-theme-switching, html.cc-theme-switching * { transition: none !important; }

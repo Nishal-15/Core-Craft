@@ -109,6 +109,14 @@ export const faqs: Faq[] = [
     a: "We are a web design and development studio. We design and build custom websites, full-stack web apps and online stores, handle UI/UX design and ongoing maintenance, and make them visible on Google (SEO) and in AI answers like ChatGPT and Perplexity (GEO).",
   },
   {
+    q: "Are you a freelancer or an agency?",
+    a: "Core Craft is a small freelance web design and development studio. You get the direct contact and flexibility of hiring freelancers, with the defined process of an agency: a written scope, a fixed quote and clear milestones.",
+  },
+  {
+    q: "Can I hire you for a one-off project or ongoing work?",
+    a: "Both. You can hire us for a single project, such as a new website, web app or redesign, or for ongoing maintenance, updates and SEO after launch.",
+  },
+  {
     q: "Who will I actually work with?",
     a: "The people you speak to are the people designing and building your site. There are no account managers in between.",
   },

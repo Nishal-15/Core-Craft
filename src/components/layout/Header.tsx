@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { siteConfig, bookCallHref } from "@/site.config";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { ArrowRight } from "@/components/ui/Icons";
+import { ThemeToggle } from "./ThemeToggle";
 import { SectionLink } from "./SectionLink";
 
 /** Home sections in page order; the one crossing mid-screen is "current". */
@@ -77,7 +78,7 @@ export function Header() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-[400ms] ease-[var(--ease-machined)] ${
-        scrolled || open ? "border-b border-line bg-card shadow-[0_1px_12px_rgb(18_18_18/0.06)]" : "border-b border-line bg-card"
+        scrolled || open ? "border-b border-line bg-card shadow-[0_1px_12px_rgb(0_0_0/0.08)]" : "border-b border-line bg-card"
       }`}
     >
       <div className="container-grid flex h-16 items-center justify-between md:h-20">
@@ -103,6 +104,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <ThemeToggle />
           <SectionLink href={bookCallHref} onClick={closeMenu} className="btn-primary hidden !min-h-10 !px-4 !py-1.5 !text-sm sm:inline-flex">
             Book a call <ArrowRight />
           </SectionLink>

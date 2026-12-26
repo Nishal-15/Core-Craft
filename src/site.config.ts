@@ -19,7 +19,7 @@ export const siteConfig = {
   legalName: "Core Craft",
   tagline: "Websites and online stores that rank on Google and get cited by AI.",
   description:
-    "Core Craft is a web design and development studio. We design user interfaces, build websites, web apps and online stores, and make them visible on Google (SEO) and in AI answers (GEO).",
+    "Core Craft is a freelance web design and development studio. We design user interfaces, build websites, web apps and online stores, and make them visible on Google (SEO) and in AI answers (GEO).",
 
   /** Canonical origin, no trailing slash. Set NEXT_PUBLIC_SITE_URL before launch. */
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://corecraftworks.pages.dev").replace(/\/$/, ""),

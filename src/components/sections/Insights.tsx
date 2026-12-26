@@ -17,7 +17,7 @@ export function Insights() {
           }
           intro="Short, plain-English guides on websites, SEO and GEO, written for business owners."
         />
-        <ul className="grid max-w-5xl gap-4 md:grid-cols-2 md:gap-5">
+        <ul className="grid gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
           {articles.map((a) => (
             <li key={a.slug}>
               <Link href={`/insights/${a.slug}`} className="group flex h-full flex-col rounded-[16px] border border-line bg-card p-6 transition-colors duration-[400ms] hover:border-muted/60">

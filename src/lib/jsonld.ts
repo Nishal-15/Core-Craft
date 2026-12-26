@@ -16,7 +16,7 @@ const SITE_ID = `${siteConfig.url}/#website`;
 export function organizationLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": ["Organization", "ProfessionalService"],
     "@id": ORG_ID,
     name: siteConfig.name,
     url: siteConfig.url,
@@ -30,7 +30,7 @@ export function organizationLd() {
       addressCountry: siteConfig.location.countryCode,
     },
     areaServed: siteConfig.location.servedAreas,
-    knowsAbout: ["Web design", "Web development", "Full-stack web applications", "UI/UX design", "Ecommerce", "Website maintenance", "Search engine optimisation", "Generative engine optimisation"],
+    knowsAbout: ["Freelance web design", "Freelance web development", "Web design", "Web development", "Full-stack web applications", "UI/UX design", "Ecommerce", "Website maintenance", "Search engine optimisation", "Generative engine optimisation"],
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "sales",
