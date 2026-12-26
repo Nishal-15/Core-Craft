@@ -1,5 +1,4 @@
-/** About: who we are and how we work, our four principles, and what every site ships with. */
-import { siteConfig } from "@/site.config";
+/** About: who we are and how we work, and our four principles. */
 import { FadeIn } from "@/components/motion/FadeIn";
 import { SectionHeader } from "./SectionHeader";
 
@@ -10,13 +9,6 @@ const principles = [
   { k: "Honest", t: "No invented numbers", b: "We don't promise rankings or publish results we can't verify. We tell you what to expect, plainly." },
 ];
 
-const lcp = siteConfig.lighthouse.lcpSeconds;
-const fundamentals = [
-  { label: "Structure", text: "Semantic HTML, clean URLs and schema on every page." },
-  /* Honest speed line: a measured number only once one exists, otherwise our budget. */
-  { label: "Speed", text: lcp ? `LCP ${lcp}s, measured on this site.` : "Built to a budget: LCP under 2.0s, CLS under 0.05." },
-  { label: "Search", text: "Titles, sitemaps and answers Google and AI assistants can quote." },
-];
 
 export function About() {
   return (
@@ -53,15 +45,6 @@ export function About() {
           ))}
         </ul>
 
-        <h3 className="mt-10 font-display text-[1.125rem]">Every site ships with</h3>
-        <dl className="mt-4 grid gap-x-8 gap-y-5 sm:grid-cols-3">
-          {fundamentals.map((f) => (
-            <div key={f.label} className="border-t border-line pt-3">
-              <dt className="spec text-fg">{f.label}</dt>
-              <dd className="mt-1.5 text-[0.9375rem] text-muted">{f.text}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   );
