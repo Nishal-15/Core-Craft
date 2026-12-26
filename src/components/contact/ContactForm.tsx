@@ -17,7 +17,7 @@ type Fields = { name: string; email: string; website: string; service: string; m
 type Errors = Partial<Record<keyof Fields | "turnstile", string>>;
 type Status = "idle" | "sending" | "sent" | "failed";
 
-const SERVICES = ["Free site audit", "Portfolio website", "Ecommerce store", "SEO", "GEO", "Not sure yet"];
+const SERVICES = ["Free site audit", "Portfolio website", "Ecommerce store", "UI/UX design", "SEO", "GEO", "Not sure yet"];
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
 
 type TurnstileApi = {
@@ -35,7 +35,7 @@ function validate(f: Fields, token: string): Errors {
   if (f.name.trim().length < 2) e.name = "Please tell us your name.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim())) e.email = "Please enter a valid email address, like you@company.com.";
   if (f.website.trim() && !/^(https?:\/\/)?[\w-]+(\.[\w-]+)+(\/\S*)?$/i.test(f.website.trim()))
-    e.website = "That doesn't look like a web address. Try something like yourbusiness.com.";
+    e.website = "Please enter a valid web address, such as yourbusiness.com.";
   if (f.message.trim().length < 20) e.message = "A sentence or two about your project helps (at least 20 characters).";
   if (SITE_KEY && !token) e.turnstile = "Please complete the quick security check.";
   return e;
@@ -51,11 +51,6 @@ export function ContactForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const tsRef = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | undefined>(undefined);
-
-  // Preselect the audit when arriving via #audit-form.
-  useEffect(() => {
-    if (location.hash === "#audit-form") setFields((f) => ({ ...f, service: SERVICES[0] }));
-  }, []);
 
   // Load Turnstile only when the form is near the viewport.
   useEffect(() => {
@@ -127,11 +122,11 @@ export function ContactForm() {
     return (
       <div id="audit-form" role="status" className="rounded-[24px] border border-line bg-card p-8 md:p-12">
         <p className="spec mb-4">Message sent</p>
-        <h2 className="text-[length:var(--text-display-sm)]">
+        <h3 className="text-[length:var(--text-display-sm)]">
           Thank you, <em>{fields.name.split(" ")[0]}.</em>
-        </h2>
+        </h3>
         <p className="mt-4 max-w-lg text-lg text-fg/85">
-          We&apos;ve got your message and will reply to {fields.email} personally. If it&apos;s urgent, email us at{" "}
+          We have received your message and will reply to {fields.email} personally. If it&apos;s urgent, email us at{" "}
           <a href={`mailto:${siteConfig.email}`} className="underline underline-offset-4">{siteConfig.email}</a>.
         </p>
       </div>
@@ -156,10 +151,10 @@ export function ContactForm() {
     ) : null;
 
   return (
-    <div id="audit-form" className="scroll-mt-28">
-      <h2 className="mb-2 text-[length:var(--text-display-sm)]">
+    <div id="audit-form">
+      <h3 className="mb-2 text-[length:var(--text-display-sm)]">
         Request a free audit <em>or start a project</em>
-      </h2>
+      </h3>
       <p className="mb-8 text-muted">All fields except website are required.</p>
 
       <noscript>
@@ -235,8 +230,6 @@ export function ContactForm() {
             <div ref={tsRef} className="min-h-[65px]" />
             <FieldError k="turnstile" />
           </div>
-        ) : process.env.NODE_ENV !== "production" ? (
-          <p className="text-sm text-muted">Dev note: Turnstile is off (NEXT_PUBLIC_TURNSTILE_SITE_KEY not set).</p>
         ) : null}
 
         {status === "failed" && (

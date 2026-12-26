@@ -19,7 +19,7 @@ export const siteConfig = {
   legalName: "Core Craft",
   tagline: "Websites and online stores that rank on Google and get cited by AI.",
   description:
-    "Core Craft is a two-founder web studio in Coimbatore, India. We design and build portfolio websites and online stores, and make them visible on Google (SEO) and in AI answers (GEO).",
+    "Core Craft is a web design and development studio. We design user interfaces, build websites and online stores, and make them visible on Google (SEO) and in AI answers (GEO).",
 
   /** Canonical origin, no trailing slash. Set NEXT_PUBLIC_SITE_URL before launch. */
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://corecraftworks.pages.dev").replace(/\/$/, ""),
@@ -40,21 +40,14 @@ export const siteConfig = {
   theme: "paper" as ThemeName,
 
   location: {
-    city: "Coimbatore",
-    region: "Tamil Nadu",
     country: "India",
     countryCode: "IN",
-    servedAreas: ["Coimbatore", "Tamil Nadu", "India", "Remote (worldwide)"],
+    servedAreas: ["India", "Remote (worldwide)"],
   },
-
-  founders: [
-    { name: "Nishal R", role: "[ROLE]", bio: "[SHORT BIO]" },
-    { name: "Srisakthi R", role: "[ROLE]", bio: "[SHORT BIO]" },
-  ],
 
   /**
    * Cal.com booking. Set to "username/event-slug" to switch on the embed.
-   * While empty, every "Book a call" button scrolls to the contact form.
+   * While empty, every "Book a call" button scrolls to the contact section.
    */
   cal: { link: "" },
 
@@ -85,12 +78,12 @@ export const siteConfig = {
   ] satisfies SocialLink[],
 
   nav: [
-    { label: "Services", href: "/services" },
-    { label: "Work", href: "/work" },
-    { label: "Process", href: "/process" },
-    { label: "Packages", href: "/packages" },
-    { label: "About", href: "/about" },
-    { label: "Insights", href: "/insights" },
+    { label: "Services", href: "/#services" },
+    { label: "Work", href: "/#work" },
+    { label: "Process", href: "/#process" },
+    { label: "Packages", href: "/#packages" },
+    { label: "About", href: "/#about" },
+    { label: "Insights", href: "/#insights" },
   ],
 } as const;
 
@@ -98,7 +91,7 @@ export const siteConfig = {
 export const activeSocials = (siteConfig.social as readonly SocialLink[]).filter((s) => s.url.trim() !== "");
 
 /** Where every "Book a call" button points. */
-export const bookCallHref = siteConfig.cal.link ? "/contact#book" : "/contact#audit-form";
+export const bookCallHref = siteConfig.cal.link ? "/#book" : "/#contact";
 
 /** tel: link for the phone number (digits and a leading +), or "" when unset. */
 export const phoneHref = siteConfig.phone ? `tel:${siteConfig.phone.replace(/[^\d+]/g, "")}` : "";

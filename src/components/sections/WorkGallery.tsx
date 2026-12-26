@@ -1,17 +1,13 @@
-/** Featured work: the projects as small poster cards in a static grid (no scrolling row). */
-import Link from "next/link";
+/** Featured work: the projects as screenshot cards in a static grid. */
 import { projects } from "@/data/projects";
 import { ProjectPoster } from "@/components/work/ProjectPoster";
-import { ArrowRight } from "@/components/ui/Icons";
 import { SectionHeader } from "./SectionHeader";
 
 export function WorkGallery() {
   return (
-    <section id="work" aria-labelledby="work-title" className="relative z-10 bg-base py-20 md:py-28">
+    <section id="work" aria-labelledby="work-title" className="relative z-10 bg-base py-16 md:py-20">
       <div className="container-grid">
         <SectionHeader
-          index="03"
-          label="Selected work"
           id="work-title"
           title={
             <>
@@ -26,12 +22,6 @@ export function WorkGallery() {
             </li>
           ))}
         </ul>
-        <div className="mt-10 flex justify-end text-sm">
-          <Link href="/work" className="link-underline inline-flex items-center gap-2 text-fg">
-            All work
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
       </div>
     </section>
   );

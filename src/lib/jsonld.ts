@@ -27,20 +27,17 @@ export function organizationLd() {
     slogan: siteConfig.tagline,
     address: {
       "@type": "PostalAddress",
-      addressLocality: siteConfig.location.city,
-      addressRegion: siteConfig.location.region,
       addressCountry: siteConfig.location.countryCode,
     },
     areaServed: siteConfig.location.servedAreas,
-    founder: siteConfig.founders.map((f) => ({ "@type": "Person", name: f.name })),
-    knowsAbout: ["Web design", "Web development", "Ecommerce", "Search engine optimisation", "Generative engine optimisation"],
+    knowsAbout: ["Web design", "Web development", "UI/UX design", "Ecommerce", "Search engine optimisation", "Generative engine optimisation"],
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "sales",
       email: siteConfig.email,
       ...(siteConfig.phone ? { telephone: siteConfig.phone } : {}),
       areaServed: "IN",
-      availableLanguage: ["English", "Tamil"],
+      availableLanguage: ["English"],
     },
     ...(activeSocials.length ? { sameAs: activeSocials.map((s) => s.url) } : {}),
   };

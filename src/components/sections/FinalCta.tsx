@@ -8,13 +8,12 @@ export function FinalCta() {
     <section id="cta" aria-labelledby="cta-title" className="band relative z-10 overflow-hidden py-24 md:py-32">
       <CtaGlow />
       <div className="container-grid relative">
-        <p className="spec mb-6">Next / Your project</p>
         <SplitReveal as="h2" id="cta-title" className="max-w-[16ch] text-[length:var(--text-display-xl)] ">
           Let&apos;s build something <em>worth finding.</em>
         </SplitReveal>
         <div className="mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <p className="max-w-md text-base text-fg/85 md:text-lg">
-            Book a short call or ask for a free audit of your current site. You&apos;ll hear back from one of us, not a sales team.
+            Book a short call or request a free audit of your current website. Every enquiry receives a personal reply.
           </p>
           <div className="flex flex-wrap gap-3">
             <BookCallButton magnetic />

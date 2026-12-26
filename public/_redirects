@@ -1,0 +1,16 @@
+# Cloudflare Pages redirects: the old index pages are now sections of the home page.
+# Exact paths only (no splats), so the detail pages keep working.
+/services    /#services    301
+/services/   /#services    301
+/work        /#work        301
+/work/       /#work        301
+/process     /#process     301
+/process/    /#process     301
+/packages    /#packages    301
+/packages/   /#packages    301
+/about       /#about       301
+/about/      /#about       301
+/contact     /#contact     301
+/contact/    /#contact     301
+/insights    /#insights    301
+/insights/   /#insights    301

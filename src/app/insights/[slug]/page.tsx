@@ -35,20 +35,18 @@ export default async function ArticlePage({ params }: Props) {
       <JsonLd data={articleLd(a)} />
       <article>
         <PageHeader
-          label={`Insights · ${a.readingMinutes} min read`}
           crumbs={[
-            { name: "Insights", path: "/insights" },
+            { name: "Insights", path: "/#insights" },
             { name: a.title, path: `/insights/${a.slug}` },
           ]}
           title={a.title}
         >
           <p className="spec mt-8">
-            By Core Craft · <time dateTime={a.date}>{formatDate(a.date)}</time>
+            By Core Craft · <time dateTime={a.date}>{formatDate(a.date)}</time> · {a.readingMinutes} min read
           </p>
         </PageHeader>
         <div className="container-grid relative z-10 pb-20">
-          <div className="grid-12">
-            <div className="col-span-12 lg:col-span-8 lg:col-start-3">
+          <div className="max-w-3xl">
               <aside aria-label="Summary" className="mb-14 rounded-[16px] border border-line bg-card p-7 md:p-9">
                 <p className="spec mb-3 text-fg">The short answer</p>
                 <p className="text-lg leading-relaxed">{a.summary}</p>
@@ -56,14 +54,13 @@ export default async function ArticlePage({ params }: Props) {
               <div className="prose-cc">
                 <Body />
               </div>
-            </div>
           </div>
         </div>
       </article>
       {others.length > 0 && (
         <nav aria-label="More insights" className="relative z-10 border-t border-line">
           <div className="container-grid py-16">
-            <p className="spec mb-6">Keep reading</p>
+            <h2 className="mb-6 text-sm font-medium text-muted">Keep reading</h2>
             {others.map((o) => (
               <Link key={o.slug} href={`/insights/${o.slug}`} className="group flex items-end justify-between gap-6">
                 <span className="font-display text-[clamp(1.5rem,3vw,2.5rem)] leading-tight">{o.title}</span>

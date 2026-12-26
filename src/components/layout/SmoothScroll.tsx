@@ -14,12 +14,15 @@ type W = Window & { __lenis?: Lenis };
 export function SmoothScroll() {
   useEffect(() => {
     if (prefersReducedMotion()) return;
-    const lenis = new Lenis({ lerp: 0.1, anchors: { offset: 0 } /* html scroll-padding-top already clears the header */, autoRaf: false });
+    const lenis = new Lenis({ lerp: 0.1, anchors: true /* html scroll-padding-top already clears the header */, autoRaf: false });
     (window as W).__lenis = lenis;
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
+    // Direct load of /#section: realign once fonts have settled the layout.
+    const { hash } = location;
+    if (hash) document.fonts.ready.then(() => requestAnimationFrame(() => document.getElementById(hash.slice(1)) && scrollToHash(hash)));
     return () => {
       gsap.ticker.remove(tick);
       lenis.destroy();
@@ -36,31 +39,29 @@ export function scrollToTop() {
   else window.scrollTo(0, 0);
 }
 
+/** Jump to "#id" after a route change (top of the page when there is no such element). */
 export function scrollToHash(hash: string) {
   const el = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
   if (!el) return scrollToTop();
   const lenis = (window as W).__lenis;
-  if (lenis) lenis.scrollTo(el, { immediate: true, force: true, offset: -96 });
-  else el.scrollIntoView();
+  if (!lenis) return el.scrollIntoView();
+  lenis.resize(); // the new page's height isn't cached yet; without this the target is clamped
+  lenis.scrollTo(el, { immediate: true, force: true });
 }
 
 /**
- * Smoothly scroll to an element id on the current page (Lenis when running,
- * native otherwise). Instant under reduced motion. Returns false if the id
- * isn't on this page, so callers can fall back to normal navigation.
+ * Smoothly scroll to an element id on the current page, or to the top when id
+ * is empty (Lenis when running, native otherwise). Instant under reduced motion.
+ * No offsets anywhere: both paths honour html scroll-padding-top.
  */
-/**
- * html scroll-padding-top (6rem) already clears the header, and every section
- * has its own top padding, so pull back most of the 6rem to avoid a double gap.
- */
-const SECTION_OFFSET = 80;
-
-export function smoothScrollToId(id: string): boolean {
-  const el = document.getElementById(id);
-  if (!el) return false;
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+export function smoothScrollToId(id: string) {
+  const el = id ? document.getElementById(id) : null;
+  if (id && !el) return;
+  const reduce = prefersReducedMotion();
   const lenis = (window as W).__lenis;
-  if (lenis) lenis.scrollTo(el, { offset: SECTION_OFFSET, duration: reduce ? 0 : 1.2, immediate: reduce, force: true });
-  else el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-  return true;
+  if (lenis) {
+    lenis.resize();
+    lenis.scrollTo(el ?? 0, { duration: 1.2, force: true });
+  } else if (el) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+  else window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
 }

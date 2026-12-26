@@ -1,6 +1,6 @@
 /**
  * content.ts: packages, process steps, FAQs, and the (hidden) testimonials/stats.
- * Prices and timelines stay as [PLACEHOLDER] until confirmed.
+ * Prices are quoted per project; never publish a figure that is not confirmed.
  */
 
 export type Pkg = {
@@ -20,11 +20,11 @@ export const packages: Pkg[] = [
     slug: "foundation",
     name: "Foundation",
     forWho: "A portfolio or business website",
-    price: "[PRICE]",
+    price: "Custom quote",
     priceNote: "one-time",
     features: [
-      "Up to [N] custom-designed pages",
-      "Responsive build, hand-coded",
+      "Custom-designed pages",
+      "Responsive, custom-built pages",
       "On-page SEO and structured data",
       "Hosting setup and domain deployment",
       "Contact form with spam protection",
@@ -36,7 +36,7 @@ export const packages: Pkg[] = [
     slug: "commerce",
     name: "Commerce",
     forWho: "An online store that sells",
-    price: "[PRICE]",
+    price: "Custom quote",
     priceNote: "one-time",
     features: [
       "Everything in Foundation",
@@ -53,15 +53,15 @@ export const packages: Pkg[] = [
     slug: "visibility",
     name: "Visibility",
     forWho: "SEO + GEO for an existing site",
-    price: "[PRICE]",
-    priceNote: "per month",
+    price: "Custom quote",
+    priceNote: "monthly",
     features: [
       "Technical SEO audit and fixes",
       "Answer-first content updates",
       "Schema and llms.txt",
       "AI visibility checks",
       "Monthly plain-English report",
-      "Direct access to both founders",
+      "Direct access to the people doing the work",
     ],
     cta: "Start with Visibility",
   },
@@ -81,13 +81,13 @@ export const processSteps: Step[] = [
     index: "02",
     name: "Design",
     title: "We shape it with care.",
-    body: "We plan the pages around the questions your customers ask, then design them in your brand. You see real layouts with real copy, not lorem ipsum, and we refine together.",
+    body: "We plan the pages around the questions your customers ask, then design them in your brand. You review real layouts with real copy, and we refine them together.",
     outputs: ["Page structure", "Visual design", "Copy direction"],
   },
   {
     index: "03",
     name: "Build",
-    title: "We build it by hand.",
+    title: "We custom-build it.",
     body: "We develop the site with clean, standards-based code, build it to load fast on mobile, and add structured data to every page. Then we deploy it to fast hosting with your domain.",
     outputs: ["Responsive build", "Structured data", "Launch"],
   },
@@ -95,7 +95,7 @@ export const processSteps: Step[] = [
     index: "04",
     name: "Optimise",
     title: "We refine it after launch.",
-    body: "Launch is the start. We check real-world speed, search indexing and AI visibility, fix what the data shows, and keep your content sharp.",
+    body: "Launch is the start. We check real-world speed, search indexing and AI visibility, fix what the data shows, and keep your content current.",
     outputs: ["Performance checks", "Search + AI visibility", "Ongoing updates"],
   },
 ];
@@ -106,19 +106,19 @@ export type Faq = { q: string; a: string };
 export const faqs: Faq[] = [
   {
     q: "What does Core Craft do?",
-    a: "We design and build portfolio websites and online stores, and make them visible on Google (SEO) and in AI answers like ChatGPT and Perplexity (GEO). We are a two-founder studio based in Coimbatore, India.",
+    a: "We are a web design and development studio. We handle UI/UX design, build portfolio websites and online stores, and make them visible on Google (SEO) and in AI answers like ChatGPT and Perplexity (GEO).",
   },
   {
     q: "Who will I actually work with?",
-    a: "The two of us: Nishal R and Srisakthi R. There are no account managers in between. The people you speak to are the people designing and building your site.",
+    a: "The people you speak to are the people designing and building your site. There are no account managers in between.",
   },
   {
     q: "How much does a website cost?",
-    a: "It depends on the scope. Our packages start at [PRICE] for a portfolio website. After a free audit we give you a fixed quote, so there are no surprises.",
+    a: "It depends on the scope. After a free audit we give you a fixed quote, so there are no surprises.",
   },
   {
     q: "How long does it take to build a website?",
-    a: "A portfolio website typically takes [TIMELINE], and an online store [TIMELINE], depending on content and scope. We confirm a fixed timeline after the audit.",
+    a: "It depends on content and scope. We confirm the timeline in writing with your quote.",
   },
   {
     q: "What is GEO?",
@@ -129,8 +129,8 @@ export const faqs: Faq[] = [
     a: "We review your website's speed, structure, search visibility and how clearly it explains your business, then send you a short list of the fixes that matter most. No obligation.",
   },
   {
-    q: "Do you only work with businesses in Coimbatore?",
-    a: "No. We are based in Coimbatore, Tamil Nadu, and work with small businesses and startups across India and remotely.",
+    q: "Do you work with clients outside India?",
+    a: "Yes. We work with businesses across India and with international clients, remotely.",
   },
   {
     q: "Can you improve my existing site instead of rebuilding it?",
@@ -142,7 +142,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "Do you guarantee rankings on Google or mentions in ChatGPT?",
-    a: "No one honestly can. We build the technical, structural and content foundations that search engines and AI assistants reward, and we tell you plainly what to expect.",
+    a: "No. Rankings and AI mentions are decided by the platforms, so they cannot be guaranteed. We build the technical, structural and content foundations they reward, and we tell you plainly what to expect.",
   },
 ];
 

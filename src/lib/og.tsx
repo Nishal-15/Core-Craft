@@ -36,7 +36,7 @@ export async function renderOg({ kicker, title }: { kicker: string; title: strin
       >
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, letterSpacing: 3, textTransform: "uppercase", color: p.muted }}>
           <span>{kicker}</span>
-          <span>Coimbatore · India</span>
+          <span>Design · Development · SEO · GEO</span>
         </div>
         <div style={{ display: "flex", fontFamily: "Instrument Serif", fontSize: size, lineHeight: 1, letterSpacing: -2, maxWidth: 1000 }}>
           {title}
@@ -45,7 +45,7 @@ export async function renderOg({ kicker, title }: { kicker: string; title: strin
           <div style={{ display: "flex", fontFamily: "Instrument Serif", fontSize: 44 }}>
             Core Craft<span style={{ color: p.accent }}>.</span>
           </div>
-          <div style={{ display: "flex", fontSize: 22, color: p.muted }}>Websites · Online stores · SEO · GEO</div>
+          <div style={{ display: "flex", fontSize: 22, color: p.muted }}>UI/UX design · Websites · Online stores · SEO · GEO</div>
         </div>
       </div>
     ),

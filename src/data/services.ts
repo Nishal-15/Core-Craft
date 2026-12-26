@@ -1,13 +1,13 @@
 /**
- * services.ts: the four services. Copy is written to be quotable:
+ * services.ts: the five services. Copy is written to be quotable:
  * a one-sentence definition, a summary block, and question-style headings.
- * Feeds: home cards, /services, /services/[slug], Service JSON-LD, llms.txt.
+ * Feeds: home cards, /services/[slug], Service JSON-LD, llms.txt.
  */
 
 export type ServiceFaq = { q: string; a: string };
 
 export type Service = {
-  slug: "websites" | "ecommerce" | "seo" | "geo";
+  slug: "websites" | "ecommerce" | "ui-ux-design" | "seo" | "geo";
   index: string;
   name: string;
   /** Short label for cards and the marquee. */
@@ -26,8 +26,6 @@ export type Service = {
   sections: { q: string; a: string[] }[];
   deliverables: string[];
   faqs: ServiceFaq[];
-  /** Which project category proves this service (if any). */
-  projectCategory?: "Portfolio" | "E-commerce";
 };
 
 export const services: Service[] = [
@@ -37,10 +35,10 @@ export const services: Service[] = [
     name: "Portfolio Websites",
     short: "Portfolio websites",
     serviceType: "Website design and development",
-    metaTitle: "Portfolio Website Design & Development in Coimbatore",
+    metaTitle: "Portfolio Website Design & Development",
     metaDescription:
-      "Fast, hand-built portfolio and business websites for small businesses and startups in Coimbatore and across India. Designed, built and deployed by Core Craft.",
-    card: "Business and portfolio sites, designed and hand-built to load fast and read clearly.",
+      "Fast, custom-built portfolio and business websites for small businesses and startups across India. Designed, built and deployed by Core Craft.",
+    card: "Business and portfolio sites, designed and custom-built to load fast and read clearly.",
     definition:
       "A portfolio website is the home base for your business online: it explains what you do, shows proof of your work, and turns visitors into enquiries.",
     summary: [
@@ -60,8 +58,8 @@ export const services: Service[] = [
       {
         q: "How do we build it?",
         a: [
-          "We start with an audit of what you have today and what your customers search for. Then we design the pages in your brand, build them by hand (no bloated page-builder themes) and deploy to fast hosting with your domain connected.",
-          "You work directly with the two of us the whole way through. The people you talk to are the people writing the code.",
+          "We start with an audit of what you have today and what your customers search for. Then we design the pages in your brand, custom-build them to your brand (no bloated page-builder themes) and deploy to fast hosting with your domain connected.",
+          "You work directly with the people designing and building your site, from first call to launch.",
         ],
       },
       {
@@ -93,7 +91,6 @@ export const services: Service[] = [
         a: "Yes. We walk you through how updates work at handover, and we are available for changes after launch.",
       },
     ],
-    projectCategory: "Portfolio",
   },
   {
     slug: "ecommerce",
@@ -103,7 +100,7 @@ export const services: Service[] = [
     serviceType: "Ecommerce website design and development",
     metaTitle: "Ecommerce Website Development for Small Businesses",
     metaDescription:
-      "Responsive online stores with clear navigation and a smooth checkout, designed and built by Core Craft for small businesses in Coimbatore and across India.",
+      "Responsive online stores with clear navigation and a smooth checkout, designed and built by Core Craft for small businesses across India.",
     card: "Online stores with clear navigation and a checkout that works on every screen.",
     definition:
       "An ecommerce store is a website where customers can browse your products and buy them online, on any device, without needing to call or message you.",
@@ -151,15 +148,79 @@ export const services: Service[] = [
         a: "Yes. We set the store up so you can add and edit products, prices and stock without touching code.",
       },
       {
-        q: "Do you build stores for brands outside Coimbatore?",
-        a: "Yes. We are based in Coimbatore and work with clients across India and remotely.",
+        q: "Do you work with brands across India and abroad?",
+        a: "Yes. We work with businesses across India and with international clients, remotely.",
       },
     ],
-    projectCategory: "E-commerce",
+  },
+  {
+    slug: "ui-ux-design",
+    index: "03",
+    name: "UI/UX Design",
+    short: "UI/UX design",
+    serviceType: "User interface and user experience design",
+    metaTitle: "UI/UX Design for Websites and Online Stores",
+    metaDescription:
+      "User flows, wireframes and polished interface designs for websites and online stores, ready for development. UI/UX design by Core Craft.",
+    card: "User flows, wireframes and polished interface designs, ready for development.",
+    definition:
+      "UI/UX design is planning how a website or app works (user experience) and how it looks (user interface), so visitors can find what they need and take action without friction.",
+    summary: [
+      { label: "What it is", value: "User experience and interface design" },
+      { label: "Who it's for", value: "Businesses planning or redesigning a website or online store" },
+      { label: "What you get", value: "User flows, wireframes, UI designs, prototype and handoff" },
+      { label: "Proof", value: "Lift Arc Industries and DRKC" },
+    ],
+    sections: [
+      {
+        q: "What does UI/UX design include?",
+        a: [
+          "It covers both structure and appearance. We map user flows and a sitemap, wireframe the key pages, then design the interface for desktop and mobile with a consistent set of colours, type and components.",
+        ],
+      },
+      {
+        q: "Why does it matter for a business website?",
+        a: [
+          "Because visitors need to understand what you offer and how to act on it. Clear structure and consistent design help them find information, trust what they see and complete an enquiry or purchase without confusion.",
+        ],
+      },
+      {
+        q: "How do we approach it?",
+        a: [
+          "Structure first, visuals second. We agree on your goals and your visitors' main tasks, settle the flows and wireframes together, then move to high-fidelity designs and a clickable prototype you can review before development begins.",
+        ],
+      },
+    ],
+    deliverables: [
+      "User flows and sitemap",
+      "Wireframes for key pages",
+      "High-fidelity UI designs for desktop and mobile",
+      "Clickable prototype",
+      "Small design system: colours, type and components",
+      "Developer-ready handoff",
+    ],
+    faqs: [
+      {
+        q: "Can you redesign an existing website?",
+        a: "Yes. We redesign the interface and structure while keeping what already works.",
+      },
+      {
+        q: "Can you design a site that another team will build?",
+        a: "Yes. We provide developer-ready designs and a handoff.",
+      },
+      {
+        q: "Do I need UI/UX design for a small website?",
+        a: "Every website benefits from a clear structure. For small sites we keep the design process lean.",
+      },
+      {
+        q: "Is UI/UX design included when you build my website?",
+        a: "Yes. Every website and store we build includes it. This service is for design-only projects or deeper UX work.",
+      },
+    ],
   },
   {
     slug: "seo",
-    index: "03",
+    index: "04",
     name: "SEO",
     short: "SEO",
     serviceType: "Search engine optimisation",
@@ -191,7 +252,7 @@ export const services: Service[] = [
       {
         q: "How do we show our SEO work?",
         a: [
-          "We do not publish client SEO numbers we cannot stand behind. Instead, this website is our live demo: semantic HTML, structured data on every page, a sitemap, fast loading and content written as clear answers. Inspect it and judge for yourself.",
+          "We do not publish client SEO numbers we cannot stand behind. Instead, this website is our live demo: semantic HTML, structured data on every page, a sitemap, fast loading and content written as clear answers. You are welcome to inspect it.",
         ],
       },
     ],
@@ -214,13 +275,13 @@ export const services: Service[] = [
       },
       {
         q: "Do you guarantee first-page rankings?",
-        a: "No, and be cautious of anyone who does. Search engines decide rankings. We make sure your site deserves to rank and is technically ready to.",
+        a: "No. Search engines decide rankings, so no provider can guarantee a position. We make sure your site deserves to rank and is technically ready to.",
       },
     ],
   },
   {
     slug: "geo",
-    index: "04",
+    index: "05",
     name: "GEO",
     short: "GEO",
     serviceType: "Generative engine optimisation",
@@ -267,7 +328,7 @@ export const services: Service[] = [
     faqs: [
       {
         q: "Can you guarantee ChatGPT will mention my business?",
-        a: "No one can. AI assistants decide what to cite. GEO makes your site clearer and easier to cite, which improves your chances. We will be straight with you about that.",
+        a: "No. AI assistants decide what to cite, so a mention cannot be guaranteed. GEO makes your site clearer and easier to cite, which improves your chances.",
       },
       {
         q: "Do I need SEO before GEO?",

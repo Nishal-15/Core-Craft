@@ -1,4 +1,4 @@
-/** PageHeader: inner-page hero with breadcrumb, spec label, H1 and intro. */
+/** PageHeader: inner-page hero with breadcrumb, H1 and intro. */
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { SplitReveal } from "@/components/motion/SplitReveal";
@@ -8,7 +8,7 @@ import { breadcrumbLd } from "@/lib/jsonld";
 
 type Crumb = { name: string; path: string };
 
-export function PageHeader({ label, title, intro, crumbs, children }: { label: string; title: ReactNode; intro?: ReactNode; crumbs: Crumb[]; children?: ReactNode }) {
+export function PageHeader({ title, intro, crumbs, children }: { title: ReactNode; intro?: ReactNode; crumbs: Crumb[]; children?: ReactNode }) {
   const all = [{ name: "Home", path: "/" }, ...crumbs];
   return (
     <header className="relative z-10 pb-12 pt-28 md:pb-16 md:pt-36">
@@ -30,7 +30,6 @@ export function PageHeader({ label, title, intro, crumbs, children }: { label: s
             ))}
           </ol>
         </nav>
-        <p className="spec mb-6">{label}</p>
         <SplitReveal as="h1" className="max-w-[18ch] text-[length:var(--text-display-lg)] ">
           {title}
         </SplitReveal>

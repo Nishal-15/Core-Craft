@@ -1,7 +1,7 @@
 /** Services marquee: speeds up with scroll velocity. */
 import { Marquee } from "@/components/motion/Marquee";
 
-const items = ["Portfolio websites", "Ecommerce stores", "SEO", "GEO", "Speed", "Structure", "Craft"];
+const items = ["Portfolio websites", "Ecommerce stores", "UI/UX design", "SEO", "GEO", "Speed", "Structure", "Craft"];
 
 export function ServiceMarquee() {
   return (

@@ -1,173 +1,413 @@
 "use client";
 /**
- * HeroVisual: "the work, illustrated". A decorative CSS composition (no images,
- * no WebGL): a browser window whose skeleton page assembles block by block,
- * plus two floating cards that illustrate SEO (a search result) and GEO (an AI
- * answer). No numbers, scores or named sources: it only shows what we build.
+ * HeroVisual: how a project runs, as three illustrated scenes (project board,
+ * design to code, workspace) that crossfade. Decorative JSX only: no images,
+ * generic labels, no numbers that could read as results.
  *
- * Motion (all skipped for prefers-reduced-motion, which gets the final state):
- *  - Assemble: registered with registerReveal, so it plays as the preloader
- *    lifts / on arrival below the fold, and is left static when it is simply
- *    on screen at load. Without JS the markup is already the final state.
- *  - Idle float: slow yoyo on each layer.
- *  - Pointer parallax (fine pointers only): browser ±4px, floating cards ±8px.
- * Layers: [data-hv-par] wrappers take parallax, [data-hv-float] take the idle
- * float, and the visible elements take the entrance, so the tweens never fight.
+ * Each scene is laid out once on a fixed 560 × 500 canvas and the canvas is
+ * scaled to the column (container units), so nothing reflows or overlaps
+ * differently at other widths and switching scenes never shifts layout.
+ *
+ * Auto-advance: 5 s, after any preloader lifts. It stops for the pause button,
+ * mouse hover, keyboard focus and a hidden tab, and never runs under reduced
+ * motion.
  */
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { useRef } from "react";
 import { DURATION } from "@/lib/motion";
 import { prefersReducedMotion } from "@/lib/device";
 import { registerReveal } from "@/lib/reveal";
+import { isCovered, onCoverLift } from "@/lib/cover";
 
-const PARALLAX_BROWSER = 4;
-const PARALLAX_CARDS = 8;
-const BLOCK_STAGGER = 0.09; // 9 blocks → 0.72s of stagger, ~1.25s end to end
+const WIDTH = 560;
+const HEIGHT = 500;
+const INTERVAL_MS = 5000;
 
-const SHADOW_BROWSER = "shadow-[0_28px_70px_-30px_rgba(18,18,18,0.5)]";
-const SHADOW_CARD = "shadow-[0_18px_44px_-22px_rgba(18,18,18,0.5)]";
+/* ── Small parts ────────────────────────────────────────────── */
 
-export function HeroVisual({ className = "" }: { className?: string }) {
+const Panel = ({ className = "", style, children }: { className?: string; style?: CSSProperties; children: ReactNode }) => (
+  <div className={`absolute rounded-2xl border border-line shadow-[0_24px_50px_-30px_rgba(18,18,18,0.45)] ${className}`} style={style}>
+    {children}
+  </div>
+);
+
+const Eyebrow = ({ children }: { children: ReactNode }) => (
+  <p className="text-[0.65625rem] font-medium uppercase tracking-[0.14em] text-muted">{children}</p>
+);
+
+type Tone = "done" | "approved" | "active" | "todo";
+function Marker({ tone }: { tone: Tone }) {
+  const base = "relative inline-flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border-[1.5px]";
+  if (tone === "todo") return <span className={`${base} border-line bg-base`} />;
+  if (tone === "active")
+    return (
+      <span className={`${base} border-accent bg-base`}>
+        <span className="h-2 w-2 rounded-full bg-accent" />
+      </span>
+    );
+  return (
+    <span className={`${base} ${tone === "approved" ? "border-live bg-live" : "border-fg bg-fg"} text-base`}>
+      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2" className="h-2.5 w-2.5">
+        <path d="m2 6.5 2.6 2.5L10 3.5" />
+      </svg>
+    </span>
+  );
+}
+
+const Pill = ({ children }: { children: ReactNode }) => (
+  <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-base px-2.5 py-1 text-[0.71875rem]">{children}</span>
+);
+
+const Line = ({ className }: { className: string }) => <span className={`block rounded-full ${className}`} />;
+
+const heroBlock: CSSProperties = { background: "linear-gradient(135deg, color-mix(in srgb, var(--c-accent) 35%, var(--c-card)), var(--c-line))" };
+
+/* ── Scene A: project board ─────────────────────────────────── */
+
+const MILESTONES: { label: string; tone: Tone }[] = [
+  { label: "Brief", tone: "done" },
+  { label: "Design", tone: "done" },
+  { label: "Build", tone: "active" },
+  { label: "Launch", tone: "todo" },
+];
+
+const DELIVERABLES: { label: string; tone: Tone }[] = [
+  { label: "Wireframes & user flow", tone: "done" },
+  { label: "UI design · desktop & mobile", tone: "done" },
+  { label: "Development", tone: "active" },
+  { label: "SEO & GEO setup", tone: "todo" },
+];
+
+function ProjectBoard() {
+  return (
+    <>
+      <Panel className="bg-card p-[22px]" style={{ left: 30, top: 80, width: 500 }}>
+        <div className="flex items-center justify-between">
+          <div>
+            <Eyebrow>Client project</Eyebrow>
+            <p className="mt-1 text-[1.25rem] font-semibold tracking-[-0.01em]">yourbusiness.com</p>
+          </div>
+          <Pill>
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+            In build
+          </Pill>
+        </div>
+
+        {/* Four equal columns: the line runs from the first marker's centre to the last's. */}
+        <div className="relative mt-5">
+          <span className="absolute left-[12.5%] right-[12.5%] top-[8px] h-0.5 bg-line" />
+          <span className="absolute left-[12.5%] top-[8px] h-0.5 w-1/2 bg-fg" />
+          <div className="relative grid grid-cols-4">
+            {MILESTONES.map((m) => (
+              <div key={m.label} className="flex flex-col items-center">
+                <Marker tone={m.tone} />
+                <p className={`mt-1.5 text-xs ${m.tone === "active" ? "font-semibold" : m.tone === "todo" ? "text-muted" : ""}`}>{m.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-5">
+          <Eyebrow>Deliverables</Eyebrow>
+          <div className="mt-2.5 grid gap-2">
+            {DELIVERABLES.map((d) => (
+              <div key={d.label} className={`flex h-9 items-center gap-3 rounded-xl border bg-base px-3.5 ${d.tone === "active" ? "border-accent" : "border-line"}`}>
+                <Marker tone={d.tone} />
+                <span className={`text-sm ${d.tone === "active" ? "font-semibold" : d.tone === "todo" ? "text-muted" : ""}`}>{d.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Panel>
+
+      {/* Sits fully above the board, clear of the "In build" pill. */}
+      <Panel className="bg-base px-4 py-3" style={{ right: 6, top: 6 }}>
+        <Eyebrow>Update</Eyebrow>
+        <p className="mt-1.5 flex items-center gap-2.5 whitespace-nowrap text-sm font-semibold">
+          <Marker tone="approved" />
+          Homepage design approved
+        </p>
+      </Panel>
+
+      {/* Overlaps only the board's bottom padding, below the last row. */}
+      <Panel className="bg-base px-4 py-3" style={{ left: 6, top: 428, width: 230 }}>
+        <Eyebrow>Next</Eyebrow>
+        <p className="mt-1 text-sm font-semibold">Review call</p>
+      </Panel>
+    </>
+  );
+}
+
+/* ── Scene B: design to code ────────────────────────────────── */
+
+const Tag = ({ children }: { children: ReactNode }) => <span className="text-muted">{children}</span>;
+const Attr = ({ children }: { children: ReactNode }) => <span className="text-accent-text">{children}</span>;
+const Str = ({ children }: { children: ReactNode }) => <span className="text-live">{children}</span>;
+
+function DesignToCode() {
+  return (
+    <>
+      <Panel className="overflow-hidden bg-card" style={{ left: 10, top: 80, width: 370, height: 340 }}>
+        <div className="flex h-11 items-center justify-between border-b border-line px-3.5">
+          <Eyebrow>Design</Eyebrow>
+          <Pill>Hero · Desktop</Pill>
+        </div>
+        <div className="flex h-full">
+          <div className="w-[86px] space-y-2 border-r border-line p-2.5">
+            <Eyebrow>Layers</Eyebrow>
+            <Line className="h-2 w-[60px] bg-line" />
+            <Line className="h-2 w-12 bg-accent/70" />
+            <Line className="h-2 w-16 bg-line" />
+            <Line className="h-2 w-10 bg-line" />
+            <Line className="h-2 w-14 bg-line" />
+          </div>
+          <div className="flex-1 bg-base p-4">
+            <div className="rounded-[10px] border border-line bg-base p-4 outline outline-2 outline-offset-2 outline-accent">
+              <Line className="h-1.5 w-10 bg-fg/70" />
+              <Line className="mt-3 h-3 w-[82%] bg-fg" />
+              <Line className="mt-1.5 h-3 w-[60%] bg-fg" />
+              <Line className="mt-3 h-1.5 w-[70%] bg-line" />
+              <Line className="mt-3.5 h-[18px] w-[70px] bg-accent" />
+              <div className="mt-3.5 h-[86px] rounded-lg" style={heroBlock} />
+            </div>
+          </div>
+        </div>
+      </Panel>
+
+      {/* Code editor on the dark band tokens; its height follows the snippet. */}
+      <Panel className="band overflow-hidden" style={{ left: 236, top: 188, width: 318 }}>
+        <div className="flex items-center gap-1.5 border-b border-line px-3.5 py-2.5">
+          {[0, 1, 2].map((n) => (
+            <span key={n} className="h-1.5 w-1.5 rounded-full bg-muted/50" />
+          ))}
+          <span className="ml-2 font-mono text-[0.6875rem] text-muted">Hero.tsx</span>
+        </div>
+        <pre className="px-3.5 py-3 font-mono text-[0.71875rem] leading-[1.75]">
+          <Tag>{"<section "}</Tag>
+          <Attr>className</Attr>=<Str>&quot;hero&quot;</Str>
+          <Tag>{">"}</Tag>
+          {"\n  "}
+          <Tag>{"<h1>"}</Tag>Your business, online<Tag>{"</h1>"}</Tag>
+          {"\n  "}
+          <Tag>{"<p>"}</Tag>Clear and made to be found<Tag>{"</p>"}</Tag>
+          {"\n  "}
+          <Tag>{"<Button "}</Tag>
+          <Attr>variant</Attr>=<Str>&quot;primary&quot;</Str>
+          <Tag>{">"}</Tag>
+          {"\n    Get in touch\n  "}
+          <Tag>{"</Button>"}</Tag>
+          {"\n"}
+          <Tag>{"</section>"}</Tag>
+        </pre>
+      </Panel>
+
+      <Panel className="bg-base px-4 py-3" style={{ left: 190, top: 6 }}>
+        <Eyebrow>Handoff</Eyebrow>
+        <p className="mt-1.5 flex items-center gap-2.5 whitespace-nowrap text-sm font-semibold">
+          <span className="inline-flex h-[18px] w-[18px] items-center justify-center rounded-full bg-accent text-[0.6875rem] text-on-accent">→</span>
+          Design ready for build
+        </p>
+      </Panel>
+
+      <Panel className="flex items-center gap-2.5 whitespace-nowrap bg-base px-4 py-3.5" style={{ right: 6, top: 436 }}>
+        <span className="h-2 w-2 rounded-full bg-live" />
+        <span className="text-sm font-semibold">Preview live</span>
+        <span className="text-xs text-muted">yourbusiness.com</span>
+      </Panel>
+    </>
+  );
+}
+
+/* ── Scene C: workspace ─────────────────────────────────────── */
+
+const TASKS = [
+  { label: "Mobile layout", done: true },
+  { label: "Contact form", done: true },
+  { label: "SEO setup", done: false },
+];
+
+function Workspace() {
+  return (
+    <>
+      {/* Laptop */}
+      <div className="absolute" style={{ left: 45, top: 100, width: 470 }}>
+        <div className="band rounded-b-md rounded-t-2xl p-2.5 shadow-[0_30px_60px_-30px_rgba(18,18,18,0.5)]">
+          {/* The screen goes back to the page's own light tokens. */}
+          <div data-theme="paper" className="h-[268px] overflow-hidden rounded-lg bg-base text-fg">
+            <div className="flex items-center gap-1.5 border-b border-line px-2.5 py-1.5">
+              {[0, 1, 2].map((n) => (
+                <span key={n} className="h-1.5 w-1.5 rounded-full bg-line" />
+              ))}
+              <span className="ml-2 rounded-full border border-line px-2.5 text-[0.65625rem] leading-[1.125rem]">yourbusiness.com</span>
+            </div>
+            <div className="grid grid-cols-[1.2fr_1fr] gap-4 px-5 py-4">
+              <div>
+                <Line className="h-1.5 w-11 bg-fg/70" />
+                <Line className="mt-3 h-3 w-[92%] bg-fg" />
+                <Line className="mt-1.5 h-3 w-[70%] bg-fg" />
+                <Line className="mt-3 h-1.5 w-[80%] bg-line" />
+                <Line className="mt-1.5 h-1.5 w-[64%] bg-line" />
+                <Line className="mt-4 h-5 w-20 bg-accent" />
+              </div>
+              <div className="rounded-[10px]" style={heroBlock} />
+            </div>
+            <div className="grid grid-cols-3 gap-2.5 px-5">
+              <div className="h-14 rounded-lg border border-line bg-card" />
+              <div className="h-14 rounded-lg border border-line bg-card" />
+              <div className="h-14 rounded-lg border border-dashed border-accent" />
+            </div>
+          </div>
+        </div>
+        <div className="-mx-6 h-3 rounded-b-[18px] bg-line shadow-[0_18px_28px_-18px_rgba(18,18,18,0.45)]" />
+      </div>
+
+      <Panel className="flex items-center gap-3 bg-base px-4 py-3" style={{ left: 6, top: 34 }}>
+        <span className="relative block h-10 w-8 rounded-md border border-line bg-card">
+          <Line className="absolute left-1.5 right-1.5 top-2.5 h-1.5 bg-line" />
+          <Line className="absolute left-1.5 right-2.5 top-5 h-1 bg-line" />
+        </span>
+        <span>
+          <span className="block text-sm font-semibold">Proposal.pdf</span>
+          <span className="mt-0.5 block text-xs text-muted">Scope · Timeline · Quote</span>
+        </span>
+      </Panel>
+
+      <Panel className="flex items-center gap-3 bg-base px-4 py-3" style={{ right: 6, top: 8 }}>
+        <span className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] bg-accent text-on-accent">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="h-5 w-5">
+            <path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M8.5 15l2.5 2 4.5-4" />
+          </svg>
+        </span>
+        <span>
+          <Eyebrow>Call booked</Eyebrow>
+          <span className="mt-0.5 block text-sm font-semibold">Project kick-off</span>
+        </span>
+      </Panel>
+
+      <Panel className="border-l-[3px] !border-l-accent bg-card px-4 py-3" style={{ right: 0, top: 368, width: 176 }}>
+        <Eyebrow>Today</Eyebrow>
+        <div className="mt-2 grid gap-1.5 text-[0.8125rem]">
+          {TASKS.map((t) => (
+            <p key={t.label} className="flex items-center gap-2">
+              <Marker tone={t.done ? "done" : "todo"} />
+              <span className={t.done ? "text-muted line-through" : ""}>{t.label}</span>
+            </p>
+          ))}
+        </div>
+      </Panel>
+    </>
+  );
+}
+
+/* ── Stage + controls ───────────────────────────────────────── */
+
+const SCENES = [
+  { name: "Project board", Scene: ProjectBoard },
+  { name: "Design to code", Scene: DesignToCode },
+  { name: "Workspace", Scene: Workspace },
+];
+
+const controlClass = "inline-flex min-h-8 items-center justify-center rounded-full border text-xs transition-colors duration-300";
+
+export function HeroVisual() {
   const root = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const [userPaused, setUserPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [tabHidden, setTabHidden] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [reduced, setReduced] = useState(true);
+
+  useEffect(() => {
+    setReduced(prefersReducedMotion());
+    const onVisibility = () => setTabHidden(document.hidden);
+    onVisibility();
+    document.addEventListener("visibilitychange", onVisibility);
+    let offCover: (() => void) | undefined;
+    if (isCovered()) offCover = onCoverLift(() => setReady(true));
+    else setReady(true);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      offCover?.();
+    };
+  }, []);
+
+  const running = ready && !reduced && !userPaused && !hovered && !focused && !tabHidden;
+
+  useEffect(() => {
+    if (!running) return;
+    const id = window.setTimeout(() => setActive((i) => (i + 1) % SCENES.length), INTERVAL_MS);
+    return () => window.clearTimeout(id);
+  }, [running, active]);
 
   useGSAP(
     (_, contextSafe) => {
       const el = root.current;
       if (!el || !contextSafe || prefersReducedMotion()) return;
-
-      const frame = el.querySelector<HTMLElement>("[data-hv-frame]");
-      const blocks = gsap.utils.toArray<HTMLElement>("[data-hv-block]", el);
-      const cards = gsap.utils.toArray<HTMLElement>("[data-hv-card]", el);
-
-      // ── Assemble: a site being built, then the two cards land ──
-      const unregister = registerReveal(el, {
-        prepare: contextSafe(() => {
-          gsap.set(frame, { opacity: 0, scale: 0.97 });
-          gsap.set(blocks, { opacity: 0, y: 12 });
-          gsap.set(cards, { opacity: 0, y: 18, scale: 0.96 });
-        }),
-        play: contextSafe(() => {
-          gsap
-            .timeline()
-            .to(frame, { opacity: 1, scale: 1, duration: DURATION.sm })
-            .to(blocks, { opacity: 1, y: 0, duration: DURATION.sm, stagger: BLOCK_STAGGER }, 0.15)
-            .to(cards, { opacity: 1, y: 0, scale: 1, duration: DURATION.sm, stagger: 0.15 }, 0.75);
-        }),
+      return registerReveal(el, {
+        prepare: contextSafe(() => gsap.set(el, { opacity: 0, y: 16 })),
+        play: contextSafe(() => gsap.to(el, { opacity: 1, y: 0, duration: DURATION.sm, delay: 0.15 })),
       });
-
-      // ── Idle float + pointer parallax (motion-OK only) ──
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.utils.toArray<HTMLElement>("[data-hv-float]", el).forEach((layer, i) => {
-          gsap.to(layer, { y: i === 0 ? -6 : 7, duration: 3.4 + i * 0.7, ease: "sine.inOut", yoyo: true, repeat: -1 });
-        });
-      });
-      mm.add("(pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
-        const layers = gsap.utils.toArray<HTMLElement>("[data-hv-par]", el).map((layer) => {
-          const range = layer.dataset.hvPar === "browser" ? PARALLAX_BROWSER : PARALLAX_CARDS;
-          return {
-            range,
-            x: gsap.quickTo(layer, "x", { duration: 0.8, ease: "power3.out" }),
-            y: gsap.quickTo(layer, "y", { duration: 0.8, ease: "power3.out" }),
-          };
-        });
-        const onMove = (e: PointerEvent) => {
-          const nx = (e.clientX / window.innerWidth - 0.5) * 2;
-          const ny = (e.clientY / window.innerHeight - 0.5) * 2;
-          layers.forEach((l) => {
-            l.x(nx * l.range);
-            l.y(ny * l.range);
-          });
-        };
-        window.addEventListener("pointermove", onMove, { passive: true });
-        return () => window.removeEventListener("pointermove", onMove);
-      });
-
-      return () => {
-        unregister();
-        mm.revert();
-      };
     },
     { scope: root }
   );
 
   return (
-    <div ref={root} aria-hidden="true" className={`relative mx-auto w-full max-w-[360px] px-3 pb-8 pt-5 md:max-w-[560px] md:px-8 md:pb-10 md:pt-6 ${className}`}>
-      {/* Browser window */}
-      <div data-hv-par="browser">
-        <div data-hv-float>
-          <div data-hv-frame className={`overflow-hidden rounded-[14px] border border-line bg-card ${SHADOW_BROWSER}`}>
-            {/* Top bar: dots + address pill */}
-            <div className="flex items-center gap-3 border-b border-line px-3 py-2.5">
-              <span className="flex gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-muted/40" />
-                <span className="h-2 w-2 rounded-full bg-muted/40" />
-                <span className="h-2 w-2 rounded-full bg-muted/40" />
-              </span>
-              <span className="rounded-full border border-line bg-base px-3 py-0.5 text-[0.625rem] leading-4 text-muted md:text-[0.6875rem]">yourbusiness.com</span>
+    <div
+      ref={root}
+      className="mx-auto w-full max-w-[580px]"
+      onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={(e) => setFocused(e.target.matches(":focus-visible"))}
+      onBlur={() => setFocused(false)}
+    >
+      <p className="sr-only">
+        Illustration of how a project runs: a project board with milestones, a design being turned into code, and a workspace with a proposal and a booked call.
+      </p>
+      <div aria-hidden="true" className="relative w-full select-none [container-type:inline-size]" style={{ aspectRatio: `${WIDTH} / ${HEIGHT}` }}>
+        <div
+          className="absolute left-0 top-0 origin-top-left leading-normal"
+          style={{ width: WIDTH, height: HEIGHT, transform: `scale(tan(atan2(100cqw, ${WIDTH}px)))` }}
+        >
+          {SCENES.map(({ name, Scene }, i) => (
+            <div
+              key={name}
+              data-scene={name}
+              className={`absolute inset-0 transition-[opacity,transform] duration-700 ease-[var(--ease-machined)] motion-reduce:transition-none ${
+                i === active ? "opacity-100" : "pointer-events-none translate-y-3 opacity-0"
+              }`}
+            >
+              <Scene />
             </div>
-
-            {/* Skeleton page */}
-            <div className="space-y-3.5 p-4 md:space-y-4 md:p-5">
-              <div data-hv-block className="flex items-center justify-between">
-                <span className="h-2.5 w-12 rounded-full bg-fg/80" />
-                <span className="flex gap-2">
-                  <span className="h-1.5 w-7 rounded-full bg-line" />
-                  <span className="h-1.5 w-7 rounded-full bg-line" />
-                  <span className="h-1.5 w-7 rounded-full bg-line" />
-                </span>
-              </div>
-              <div className="space-y-2 pt-1">
-                <div data-hv-block className="h-4 w-4/5 rounded bg-fg md:h-5" />
-                <div data-hv-block className="h-4 w-3/5 rounded bg-fg md:h-5" />
-              </div>
-              <div data-hv-block className="h-2 w-2/5 rounded-full bg-muted/50" />
-              <div data-hv-block className="h-6 w-20 rounded-full bg-accent" />
-              <div
-                data-hv-block
-                className="h-24 rounded-lg md:h-32"
-                style={{ background: "linear-gradient(135deg, color-mix(in srgb, var(--c-accent) 35%, var(--c-card)), var(--c-line))" }}
-              />
-              <div className="grid grid-cols-3 gap-2">
-                {[0, 1, 2].map((n) => (
-                  <div key={n} data-hv-block className="h-11 rounded-md border border-line bg-base md:h-14" />
-                ))}
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
 
-      {/* Search result card (SEO), top-right, overlapping the browser edge */}
-      <div data-hv-par="cards" className="absolute -right-1 top-0 w-[62%] md:-right-2 md:w-[52%]">
-        <div data-hv-float>
-          <div data-hv-card className={`rounded-xl border border-line bg-card p-3 ${SHADOW_CARD}`}>
-            <p className="text-[0.5625rem] uppercase tracking-[0.14em] text-muted">Search</p>
-            <p className="mt-1.5 text-[0.625rem] text-muted">yourbusiness.com › services</p>
-            <p className="mt-0.5 text-[0.75rem] font-medium leading-snug text-accent-text md:text-[0.8125rem]">Your Business — Websites in Coimbatore</p>
-            <span className="mt-2 block h-1.5 w-full rounded-full bg-line" />
-          </div>
-        </div>
-      </div>
-
-      {/* AI answer card (GEO), bottom-left, overlapping the browser edge */}
-      <div data-hv-par="cards" className="absolute -left-1 bottom-0 w-[58%] md:-left-2 md:w-[48%]">
-        <div data-hv-float>
-          <div data-hv-card className={`rounded-xl border border-line bg-card p-3 ${SHADOW_CARD}`}>
-            <p className="flex items-center gap-1.5 text-[0.5625rem] uppercase tracking-[0.14em] text-muted">
-              <svg viewBox="0 0 24 24" fill="currentColor" className="h-2.5 w-2.5 text-accent" aria-hidden="true">
-                <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z" />
-              </svg>
-              AI answer
-            </p>
-            <div className="mt-2 space-y-1.5">
-              <span className="block h-1.5 w-full rounded-full bg-line" />
-              <span className="block h-1.5 w-11/12 rounded-full bg-line" />
-              <span className="block h-1.5 w-2/3 rounded-full bg-line" />
-            </div>
-            <span className="mt-2.5 inline-block rounded-full border border-line px-2 py-0.5 text-[0.5625rem] text-muted">Source: yourbusiness.com</span>
-          </div>
-        </div>
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+        {SCENES.map(({ name }, i) => (
+          <button
+            key={name}
+            type="button"
+            aria-pressed={i === active}
+            onClick={() => setActive(i)}
+            className={`${controlClass} px-3 ${i === active ? "border-fg bg-fg text-base" : "border-line text-muted hover:border-muted hover:text-fg"}`}
+          >
+            {name}
+          </button>
+        ))}
+        {!reduced && (
+          <button
+            type="button"
+            onClick={() => setUserPaused((v) => !v)}
+            aria-label={userPaused ? "Play slideshow" : "Pause slideshow"}
+            className={`${controlClass} w-8 border-line text-muted hover:border-muted hover:text-fg`}
+          >
+            <svg viewBox="0 0 12 12" fill="currentColor" className="h-3 w-3" aria-hidden="true">
+              {userPaused ? <path d="M3 2l7 4-7 4z" /> : <path d="M3 2h2v8H3zM7 2h2v8H7z" />}
+            </svg>
+          </button>
+        )}
       </div>
     </div>
   );

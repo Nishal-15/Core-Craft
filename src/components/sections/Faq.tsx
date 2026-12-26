@@ -7,18 +7,15 @@ import type { Faq as FaqItem } from "@/data/content";
 import { Plus } from "@/components/ui/Icons";
 import { SectionHeader } from "./SectionHeader";
 
-export function Faq({ items, index = "07", title }: { items: FaqItem[]; index?: string; title?: React.ReactNode }) {
+export function Faq({ items, title }: { items: FaqItem[]; title?: React.ReactNode }) {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="relative z-10 bg-base py-20 md:py-28">
+    <section id="faq" aria-labelledby="faq-title" className="relative z-10 bg-base py-16 md:py-20">
       <div className="container-grid">
         <SectionHeader
-          index={index}
-          label="FAQ"
           id="faq-title"
           title={title ?? <>Questions, <em>answered plainly.</em></>}
         />
-        <div className="grid-12">
-          <div className="col-span-12 border-t border-line md:col-span-9 md:col-start-4">
+          <div className="max-w-4xl border-t border-line">
             {items.map((f) => (
               <details key={f.q} className="faq-item group border-b border-line">
                 <summary className="flex items-start justify-between gap-6 py-5 md:py-6">
@@ -31,7 +28,6 @@ export function Faq({ items, index = "07", title }: { items: FaqItem[]; index?: 
               </details>
             ))}
           </div>
-        </div>
       </div>
     </section>
   );

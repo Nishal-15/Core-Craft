@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return {};
   return buildMetadata({
     title: `${p.title}: ${p.category} Case Study`,
-    description: `${p.summary.split(". ")[0].replace(/\.$/, "")}. A ${p.category.toLowerCase()} project by Core Craft, ${p.year}.`,
+    description: `${p.summary.split(". ")[0].replace(/\.$/, "")}. ${p.category === "E-commerce" ? "An" : "A"} ${p.category.toLowerCase()} project by Core Craft, ${p.year}.`,
     path: `/work/${p.slug}`,
   });
 }
@@ -44,7 +44,7 @@ export default async function CaseStudyPage({ params }: Props) {
           projectLd(p, service),
           breadcrumbLd([
             { name: "Home", path: "/" },
-            { name: "Work", path: "/work" },
+            { name: "Work", path: "/#work" },
             { name: p.title, path: `/work/${p.slug}` },
           ]),
         ]}
@@ -54,12 +54,12 @@ export default async function CaseStudyPage({ params }: Props) {
           <nav aria-label="Breadcrumb" className="mb-6">
             <ol className="spec flex flex-wrap gap-2">
               <li><Link href="/" className="hover:text-fg">Home</Link> <span aria-hidden="true">/</span></li>
-              <li><Link href="/work" className="hover:text-fg">Work</Link> <span aria-hidden="true">/</span></li>
+              <li><Link href="/#work" className="hover:text-fg">Work</Link> <span aria-hidden="true">/</span></li>
               <li aria-current="page" className="text-fg">{p.title}</li>
             </ol>
           </nav>
           <div className="overflow-hidden rounded-[16px] border border-line bg-card">
-            <CaseBanner project={p} headingLevel="h1" />
+            <CaseBanner project={p} />
             <div className="space-y-8 p-6 md:p-10">
               <CaseMetaRow project={p} />
               <div className="grid gap-12 md:grid-cols-[1.2fr_1fr] md:gap-12">
@@ -78,58 +78,47 @@ export default async function CaseStudyPage({ params }: Props) {
           </div>
         </div>
 
-        <section aria-labelledby="scope-title" className="py-20 md:py-28">
+        <section aria-labelledby="scope-title" className="py-16 md:py-20">
           <div className="container-grid">
             <DrawLine />
-            <div className="grid-12 mt-6 gap-y-8">
-              <p className="spec col-span-12 md:col-span-3">01 / Scope</p>
-              <div className="col-span-12 md:col-span-9">
-                <h2 id="scope-title" className="text-[length:var(--text-display-sm)]">What did we do?</h2>
-                <ol className="mt-8">
-                  {p.scope.map((s, i) => (
-                    <li key={s} className="border-b border-line">
-                      <FadeIn className="flex gap-6 py-5">
-                        <span className="spec pt-1.5 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                        <span className="text-lg">{s}</span>
-                      </FadeIn>
-                    </li>
-                  ))}
-                </ol>
-                <ul className="mt-8 flex flex-wrap gap-2" aria-label="Tags">
-                  {p.tags.map((t) => (
-                    <li key={t} className="rounded-full border border-line px-3 py-1 text-sm text-fg/90">{t}</li>
-                  ))}
-                </ul>
-              </div>
+            <div className="mt-6 max-w-3xl">
+              <h2 id="scope-title" className="text-[length:var(--text-display-sm)]">What did we do?</h2>
+              <ul className="mt-6">
+                {p.scope.map((s) => (
+                  <li key={s} className="border-b border-line">
+                    <FadeIn className="flex gap-4 py-4">
+                      <span aria-hidden="true" className="mt-[0.8em] h-px w-4 shrink-0 bg-muted" />
+                      <span className="text-lg">{s}</span>
+                    </FadeIn>
+                  </li>
+                ))}
+              </ul>
+              <ul className="mt-6 flex flex-wrap gap-2" aria-label="Tags">
+                {p.tags.map((t) => (
+                  <li key={t} className="rounded-full border border-line px-3 py-1 text-sm text-fg/90">{t}</li>
+                ))}
+              </ul>
             </div>
 
-            <DrawLine className="mt-20" />
-            <div className="grid-12 mt-6 gap-y-8">
-              <p className="spec col-span-12 md:col-span-3">02 / Results</p>
-              <div className="col-span-12 md:col-span-9">
-                <h2 className="text-[length:var(--text-display-sm)]">What changed?</h2>
-                {p.results.length ? (
-                  <ul className="mt-8 space-y-3 text-lg">{p.results.map((r) => <li key={r}>{r}</li>)}</ul>
-                ) : (
-                  <p className="mt-6 max-w-2xl text-lg text-muted">
-                    [RESULT] We only publish results we can verify. {p.status === "Ongoing" ? "This project is still in progress; results will follow after launch." : "Measured outcomes will be added here once confirmed with the client."}
-                  </p>
-                )}
-              </div>
-            </div>
+            {p.results.length > 0 && (
+              <>
+                <DrawLine className="mt-14" />
+                <div className="mt-6 max-w-3xl">
+                  <h2 className="text-[length:var(--text-display-sm)]">What changed?</h2>
+                  <ul className="mt-6 space-y-3 text-lg">{p.results.map((r) => <li key={r}>{r}</li>)}</ul>
+                </div>
+              </>
+            )}
 
             {service && (
               <>
-                <DrawLine className="mt-20" />
-                <div className="grid-12 mt-6 gap-y-6">
-                  <p className="spec col-span-12 md:col-span-3">03 / Service</p>
-                  <div className="col-span-12 md:col-span-9">
-                    <Link href={`/services/${service.slug}`} className="group inline-flex items-center gap-4 font-display text-[length:var(--text-display-sm)]">
-                      {service.name}
-                      <ArrowRight className="h-6 w-6 transition-transform group-hover:translate-x-1" />
-                    </Link>
-                    <p className="mt-3 max-w-xl text-muted">{service.definition}</p>
-                  </div>
+                <DrawLine className="mt-14" />
+                <div className="mt-6 max-w-xl">
+                  <Link href={`/services/${service.slug}`} className="group inline-flex items-center gap-4 font-display text-[length:var(--text-display-sm)]">
+                    {service.name}
+                    <ArrowRight className="h-6 w-6 transition-transform group-hover:translate-x-1" />
+                  </Link>
+                  <p className="mt-3 text-muted">{service.definition}</p>
                 </div>
               </>
             )}
@@ -139,7 +128,7 @@ export default async function CaseStudyPage({ params }: Props) {
         <nav aria-label="Next project" className="border-t border-line">
           <Link href={`/work/${next.slug}`} className="container-grid group flex items-end justify-between gap-6 py-16 md:py-24">
             <span>
-              <span className="spec block">Next project</span>
+              <span className="block text-sm text-muted">Next project</span>
               <span className="mt-3 block font-display text-[length:var(--text-display-md)] transition-transform duration-[800ms] ease-[var(--ease-machined)] group-hover:translate-x-3">
                 {next.title}
               </span>

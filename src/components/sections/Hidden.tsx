@@ -15,7 +15,7 @@ export function Testimonials() {
     <section aria-labelledby="testimonials-title" className="relative z-10 bg-base py-20 md:py-28">
       <JsonLd data={reviewsLd(testimonials)} />
       <div className="container-grid">
-        <SectionHeader index="—" label="Clients" id="testimonials-title" title={<>In their <em>words.</em></>} />
+        <SectionHeader id="testimonials-title" title={<>In their <em>words.</em></>} />
         <ul className="grid gap-5 md:grid-cols-2">
           {testimonials.map((t) => (
             <li key={t.name} className="rounded-[16px] border border-line bg-card p-8">

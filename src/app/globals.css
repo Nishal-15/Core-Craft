@@ -104,7 +104,11 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    scroll-padding-top: 6rem;
+    /* Exactly the fixed header (h-16 / md:h-20): anchored sections land flush under it. */
+    scroll-padding-top: 4rem;
+  }
+  @media (min-width: 48rem) {
+    html { scroll-padding-top: 5rem; }
   }
   body {
     font-family: var(--font-sans);
@@ -134,6 +138,8 @@
     outline-offset: 3px;
     border-radius: 2px;
   }
+  /* Sections receive focus after an in-page jump; no ring around a whole section. */
+  section[tabindex="-1"]:focus { outline: none; }
 }
 
 /* Lenis smooth scroll housekeeping */
@@ -145,9 +151,9 @@ html.lenis, html.lenis body { height: auto; }
 @layer components {
   .container-grid {
     width: 100%;
-    max-width: 1280px;
+    max-width: 1760px;
     margin-inline: auto;
-    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+    padding-inline: clamp(1.25rem, 2.6vw, 2.5rem);
   }
   .grid-12 {
     display: grid;
@@ -280,20 +286,13 @@ html.cc-no-preload .preloader { display: none !important; }
 [data-process-node][data-on] { background: var(--c-fg); }
 
 /* ── Work posters (ProjectPoster) ─────────────────────────── */
-/* Outlined numeral peeking out behind the poster's left edge. */
-.poster-numeral {
-  font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 0.8;
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--c-line);
-}
-/* Hover: lift + brighter border + "View details" pill. Touch/keyboard get the pill on focus. */
-.poster-face { transition: transform 0.4s var(--ease-machined), border-color 0.4s var(--ease-machined); }
+/* Hover/focus: the screenshot eases in slightly and a "View details" pill appears. */
+.poster-face { transition: border-color 0.4s var(--ease-machined); }
+.poster-shot { transition: transform 0.4s var(--ease-machined); }
 .poster-pill { opacity: 0; transition: opacity 0.3s var(--ease-machined), transform 0.3s var(--ease-machined); transform: translateY(6px); }
-.poster-link:hover .poster-face, .poster-link:focus-visible .poster-face { transform: translateY(-6px); border-color: rgba(255, 255, 255, 0.5); }
+.poster-link:hover .poster-face, .poster-link:focus-visible .poster-face { border-color: var(--c-muted); }
+.poster-link:hover .poster-shot, .poster-link:focus-visible .poster-shot { transform: scale(1.025); }
 .poster-link:hover .poster-pill, .poster-link:focus-visible .poster-pill { opacity: 1; transform: translateY(0); }
 @media (prefers-reduced-motion: reduce) {
-  .poster-face, .poster-pill { transition-property: opacity, border-color; transform: none !important; }
+  .poster-shot, .poster-pill { transition-property: opacity; transform: none !important; }
 }
-

@@ -139,7 +139,7 @@ export function Preloader() {
       style={{ clipPath: "inset(0% 0% 0% 0%)" }}
     >
       <div className="flex items-start justify-between">
-        <span className="spec" aria-hidden="true">Web studio · Coimbatore</span>
+        <span className="spec" aria-hidden="true">Design &amp; development studio</span>
         <button type="button" className="spec underline-offset-4 hover:text-fg hover:underline">
           Skip intro
         </button>

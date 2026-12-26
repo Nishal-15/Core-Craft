@@ -1,7 +1,7 @@
 /**
  * Service page: answer-first structure for SEO/GEO.
  * Definition → "At a glance" summary block → question-style sections →
- * deliverables → proof (projects in this category, or this site) → FAQs.
+ * deliverables → proof (related projects, or this site) → FAQs.
  */
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -36,16 +36,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ServicePage({ params }: Props) {
   const s = getService((await params).slug);
   if (!s) notFound();
-  const related = s.projectCategory ? projects.filter((p) => p.category === s.projectCategory) : [];
+  const related = projects.filter((p) => p.serviceSlug === s.slug || p.alsoServices?.includes(s.slug));
   const others = services.filter((o) => o.slug !== s.slug);
 
   return (
     <>
       <JsonLd data={[serviceLd(s), faqLd(s.faqs)]} />
       <PageHeader
-        label={`${s.index} / Service`}
         crumbs={[
-          { name: "Services", path: "/services" },
+          { name: "Services", path: "/#services" },
           { name: s.name, path: `/services/${s.slug}` },
         ]}
         title={s.name}
@@ -76,19 +75,16 @@ export default async function ServicePage({ params }: Props) {
 
       {/* Question-style sections */}
       <section aria-label={`About ${s.name}`} className="relative z-10 pb-20">
-        <div className="container-grid space-y-16 md:space-y-24">
-          {s.sections.map((sec, i) => (
+        <div className="container-grid space-y-12 md:space-y-16">
+          {s.sections.map((sec) => (
             <FadeIn key={sec.q}>
               <DrawLine />
-              <div className="grid-12 mt-6 gap-y-6">
-                <p className="spec col-span-12 md:col-span-3">Q{String(i + 1).padStart(2, "0")}</p>
-                <div className="col-span-12 md:col-span-9">
-                  <h2 className="max-w-[20ch] text-[length:var(--text-display-sm)]">{sec.q}</h2>
-                  <div className="mt-6 max-w-2xl space-y-4 text-lg text-fg/85">
-                    {sec.a.map((p) => (
-                      <p key={p.slice(0, 24)}>{p}</p>
-                    ))}
-                  </div>
+              <div className="mt-6 max-w-3xl">
+                <h2 className="text-[length:var(--text-display-sm)]">{sec.q}</h2>
+                <div className="mt-4 space-y-4 text-lg text-fg/85">
+                  {sec.a.map((p) => (
+                    <p key={p.slice(0, 24)}>{p}</p>
+                  ))}
                 </div>
               </div>
             </FadeIn>
@@ -97,41 +93,33 @@ export default async function ServicePage({ params }: Props) {
       </section>
 
       {/* Deliverables */}
-      <section aria-labelledby="deliverables-title" className="relative z-10 pb-20 md:pb-28">
+      <section aria-labelledby="deliverables-title" className="relative z-10 pb-16 md:pb-20">
         <div className="container-grid">
           <DrawLine />
-          <div className="grid-12 mt-6 gap-y-8">
-            <p className="spec col-span-12 md:col-span-3">Deliverables</p>
-            <div className="col-span-12 md:col-span-9">
-              <h2 id="deliverables-title" className="text-[length:var(--text-display-sm)]">
-                What&apos;s included?
-              </h2>
-              <ol className="mt-8 grid gap-x-10 sm:grid-cols-2">
-                {s.deliverables.map((d, i) => (
-                  <li key={d} className="flex gap-5 border-b border-line py-4">
-                    <span className="spec pt-1 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="text-lg">{d}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
+          <div className="mt-6 max-w-4xl">
+            <h2 id="deliverables-title" className="text-[length:var(--text-display-sm)]">
+              What&apos;s included?
+            </h2>
+            <ul className="mt-6 grid gap-x-10 sm:grid-cols-2">
+              {s.deliverables.map((d) => (
+                <li key={d} className="flex gap-4 border-b border-line py-4">
+                  <span aria-hidden="true" className="mt-[0.8em] h-px w-4 shrink-0 bg-muted" />
+                  <span className="text-lg">{d}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
       {/* Proof */}
-      <section aria-labelledby="proof-title" className="relative z-10 pb-20 md:pb-28">
+      <section aria-labelledby="proof-title" className="relative z-10 pb-16 md:pb-20">
         <div className="container-grid">
           <DrawLine />
-          <div className="mt-6 mb-10 flex flex-wrap items-end justify-between gap-4">
+          <div className="mt-6 mb-8 flex flex-wrap items-end justify-between gap-4">
             <h2 id="proof-title" className="text-[length:var(--text-display-sm)]">
               {related.length ? "Where have we done this?" : "Where can you see this working?"}
             </h2>
-            {related.length > 0 && (
-              <Link href="/work" className="link-underline inline-flex items-center gap-2">
-                All work <ArrowRight />
-              </Link>
-            )}
           </div>
           {related.length ? (
             <ul className="grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
@@ -144,21 +132,20 @@ export default async function ServicePage({ params }: Props) {
           ) : (
             <div className="rounded-[16px] border border-line bg-card p-6 md:p-8">
               <p className="max-w-2xl text-lg text-fg/85">
-                Right here. We don&apos;t publish client {s.short} numbers we can&apos;t stand behind, so this website is our live demo: structured data on every page, a sitemap, an{" "}
-                <a href="/llms.txt" className="underline decoration-accent underline-offset-4">llms.txt</a> file, fast loading, and headings written as the questions people actually ask. View the source and judge for yourself.
+                Right here. This website is our own live example, built with a clear structure, fast loading and headings written as the questions people ask. We only publish results we can verify.
               </p>
             </div>
           )}
         </div>
       </section>
 
-      <Faq items={s.faqs} index="05" title={<>{s.name}: <em>common questions</em></>} />
+      <Faq items={s.faqs} title={<>{s.name}: <em>common questions</em></>} />
 
       {/* Internal links to the other services */}
       <nav aria-label="Other services" className="relative z-10 pb-20">
         <div className="container-grid">
-          <p className="spec mb-6">Other services</p>
-          <ul className="grid gap-4 md:grid-cols-3">
+          <h2 className="mb-6 text-[length:var(--text-display-sm)]">Other services</h2>
+          <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             {others.map((o) => (
               <li key={o.slug}>
                 <Link href={`/services/${o.slug}`} className="group flex items-center justify-between rounded-[16px] border border-line bg-card px-6 py-5 hover:border-muted/50">

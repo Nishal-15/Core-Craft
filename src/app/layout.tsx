@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
-  authors: siteConfig.founders.map((f) => ({ name: f.name })),
+  authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
   formatDetection: { telephone: false, email: false, address: false },
   icons: { icon: "/icon.svg" },
@@ -48,10 +48,11 @@ export const viewport: Viewport = {
 /*
  * Runs before first paint:
  *  - decides whether the preloader plays (home page, first visit this
- *    session, motion allowed); otherwise hides it via `cc-no-preload`.
+ *    session, no #section in the URL, motion allowed); otherwise hides it
+ *    via `cc-no-preload`.
  *  - marks the screen as "covered" so hero reveals wait for the preloader.
  */
-const bootScript = `(function(){try{var d=document.documentElement;var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(location.pathname!=='/'||r||sessionStorage.getItem('cc-preloaded')){d.classList.add('cc-no-preload')}else{window.__ccCovered=true}}catch(e){document.documentElement.classList.add('cc-no-preload')}})();`;
+const bootScript = `(function(){try{var d=document.documentElement;var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(location.pathname!=='/'||location.hash||r||sessionStorage.getItem('cc-preloaded')){d.classList.add('cc-no-preload')}else{window.__ccCovered=true}}catch(e){document.documentElement.classList.add('cc-no-preload')}})();`;
 
 const beacon = process.env.NEXT_PUBLIC_CF_BEACON_TOKEN;
 

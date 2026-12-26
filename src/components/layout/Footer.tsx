@@ -5,7 +5,7 @@
  */
 import { siteConfig, activeSocials, phoneHref } from "@/site.config";
 import { Wordmark } from "@/components/ui/Wordmark";
-import { FooterPageLinks } from "./FooterPageLinks";
+import { SectionLink } from "./SectionLink";
 import { SocialIcon, MailIcon, PhoneIcon } from "@/components/ui/Icons";
 
 const linkClass = "link-underline text-fg/80 hover:text-fg";
@@ -22,13 +22,21 @@ export function Footer() {
           <div className="md:col-span-6">
             <Wordmark className="text-2xl" />
             <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
-              Websites and online stores that rank on Google and get cited by AI. A two-person studio in {siteConfig.location.city}, working with clients across India and remotely.
+              Websites and online stores that rank on Google and get cited by AI. Design, development and search visibility for businesses across India and worldwide.
             </p>
           </div>
 
           <nav aria-label="Footer: pages" className="md:col-span-3 md:col-start-7">
             <p className="spec mb-4">Pages</p>
-            <FooterPageLinks linkClass={linkClass} />
+            <ul className="grid grid-cols-2 gap-x-8 gap-y-2 text-sm">
+              {[...siteConfig.nav, { label: "Contact", href: "/#contact" }].map((l) => (
+                <li key={l.href}>
+                  <SectionLink href={l.href} className={linkClass}>
+                    {l.label}
+                  </SectionLink>
+                </li>
+              ))}
+            </ul>
           </nav>
 
           <div className="md:col-span-2 md:col-start-11">

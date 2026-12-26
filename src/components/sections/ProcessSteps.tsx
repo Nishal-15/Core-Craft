@@ -9,16 +9,13 @@ import { processSteps } from "@/data/content";
 import { SectionHeader } from "./SectionHeader";
 import { ProcessDriver } from "./ProcessDriver";
 
-export function ProcessSteps({ index = "05", headingAs = "h2" }: { index?: string; headingAs?: "h1" | "h2" }) {
+export function ProcessSteps() {
   return (
-    <section id="process" aria-labelledby="process-title" className="relative z-10 bg-base py-20 md:py-28">
+    <section id="process" aria-labelledby="process-title" className="relative z-10 bg-base py-16 md:py-20">
       <ProcessDriver />
       <div className="container-grid">
         <SectionHeader
-          index={index}
-          label="Process"
           id="process-title"
-          as={headingAs}
           title={
             <>
               Audit. Design. Build. <em>Optimise.</em>
@@ -47,9 +44,7 @@ export function ProcessSteps({ index = "05", headingAs = "h2" }: { index?: strin
               <li key={s.index} data-process-step className="relative pl-10 lg:pl-0">
                 {/* Mobile node (the desktop nodes sit on the track above) */}
                 <span aria-hidden="true" className="absolute left-0 top-1 h-[0.9375rem] w-[0.9375rem] rounded-full border border-fg bg-base lg:hidden" />
-                <p className="spec">
-                  {s.index} / {s.name}
-                </p>
+                <p className="spec">{s.name}</p>
                 <h3 className="mt-3 font-display text-[1.25rem] leading-tight">{s.title}</h3>
                 <p className="mt-2 text-[0.9375rem] text-muted">{s.body}</p>
                 <ul className="mt-4 flex flex-wrap gap-2" aria-label={`${s.name} outputs`}>
