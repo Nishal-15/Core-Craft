@@ -3,16 +3,18 @@
  *
  * 1. Parses + validates the JSON body (same rules as the client).
  * 2. Drops honeypot submissions silently.
- * 3. Verifies the Turnstile token with Cloudflare (siteverify).
+ * 3. Verifies the Turnstile token with Cloudflare (siteverify), only when
+ *    TURNSTILE_SECRET_KEY is set; otherwise the honeypot + validation guard it.
  * 4. Sends the enquiry through Resend's HTTP API (reply-to = visitor).
  *
  * Runs on the Workers runtime: fetch only, no Node APIs.
  * Env (Pages → Settings → Variables and Secrets):
- *   TURNSTILE_SECRET_KEY, RESEND_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL
+ *   RESEND_API_KEY (required), TURNSTILE_SECRET_KEY (optional),
+ *   CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL (optional)
  */
 
 interface Env {
-  TURNSTILE_SECRET_KEY: string;
+  TURNSTILE_SECRET_KEY?: string;
   RESEND_API_KEY: string;
   CONTACT_TO_EMAIL?: string;
   CONTACT_FROM_EMAIL?: string;
@@ -60,14 +62,15 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (name.length < 2) errors.push("name");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errors.push("email");
   if (message.length < 20) errors.push("message");
-  if (!token) errors.push("turnstile");
+  if (env.TURNSTILE_SECRET_KEY && !token) errors.push("turnstile");
   if (errors.length) return json({ ok: false, error: "validation", fields: errors }, 422);
 
-  if (!env.TURNSTILE_SECRET_KEY || !env.RESEND_API_KEY) {
+  if (!env.RESEND_API_KEY) {
     return json({ ok: false, error: "not_configured" }, 500);
   }
 
   // Turnstile server-side validation (tokens are single-use, valid 300 s).
+  if (env.TURNSTILE_SECRET_KEY) {
   const verify = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -79,6 +82,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   });
   const outcome = (await verify.json()) as { success: boolean; "error-codes"?: string[] };
   if (!outcome.success) return json({ ok: false, error: "turnstile_failed" }, 403);
+  }
 
   const to = env.CONTACT_TO_EMAIL || "contact.corecraftworks@gmail.com";
   const from = env.CONTACT_FROM_EMAIL || "Core Craft <onboarding@resend.dev>";
