@@ -29,7 +29,7 @@ export const siteConfig = {
   /**
    * Mobile number, shown as a tap-to-call link (hero, CTA band, contact page,
    * footer, JSON-LD). Set NEXT_PUBLIC_CONTACT_PHONE, e.g. "+91 98765 43210".
-   * Empty = every phone link is hidden. Plain calls only: no WhatsApp.
+   * Empty = every phone and WhatsApp link is hidden. The same number is used for WhatsApp.
    */
   phone: (process.env.NEXT_PUBLIC_CONTACT_PHONE || "").trim(),
 
@@ -70,7 +70,7 @@ export const siteConfig = {
 
   /**
    * Footer social icons. Empty url = hidden. LinkedIn and Instagram
-   * stay empty until the profiles exist. (No WhatsApp, by decision.)
+   * stay empty until the profiles exist. (WhatsApp uses the phone number above.)
    */
   social: [
     { label: "LinkedIn", url: "", icon: "linkedin" },
@@ -95,6 +95,10 @@ export const bookCallHref = siteConfig.cal.link ? "/#book" : "/#contact";
 
 /** tel: link for the phone number (digits and a leading +), or "" when unset. */
 export const phoneHref = siteConfig.phone ? `tel:${siteConfig.phone.replace(/[^\d+]/g, "")}` : "";
+
+/** WhatsApp chat link from the same number (a 10-digit number is treated as Indian, +91). */
+const waDigits = siteConfig.phone.replace(/\D/g, "");
+export const whatsappHref = waDigits ? `https://wa.me/${waDigits.length === 10 ? `91${waDigits}` : waDigits}` : "";
 
 /** Absolute URL helper for metadata and JSON-LD. */
 export const absoluteUrl = (path = "/") => `${siteConfig.url}${path === "/" ? "" : path}`;

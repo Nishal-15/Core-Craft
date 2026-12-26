@@ -3,10 +3,10 @@
  * (email, phone, socials from config when non-empty), then a bottom
  * bar with copyright and round icon buttons.
  */
-import { siteConfig, activeSocials, phoneHref } from "@/site.config";
+import { siteConfig, activeSocials, phoneHref, whatsappHref } from "@/site.config";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { SectionLink } from "./SectionLink";
-import { SocialIcon, MailIcon, PhoneIcon } from "@/components/ui/Icons";
+import { SocialIcon, MailIcon, PhoneIcon, WhatsAppIcon } from "@/components/ui/Icons";
 
 const linkClass = "link-underline text-fg/80 hover:text-fg";
 const iconBtn =
@@ -56,6 +56,15 @@ export function Footer() {
                   </a>
                 </li>
               )}
+              {whatsappHref && (
+                <li>
+                  <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={`${linkClass} inline-flex items-center gap-2`}>
+                    <WhatsAppIcon />
+                    WhatsApp
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                </li>
+              )}
               {activeSocials.map((s) => (
                 <li key={s.icon}>
                   <a href={s.url} target="_blank" rel="noopener noreferrer" className={`${linkClass} inline-flex items-center gap-2`}>
@@ -83,6 +92,14 @@ export function Footer() {
                 <a href={phoneHref} className={iconBtn}>
                   <PhoneIcon />
                   <span className="sr-only">Call us on {siteConfig.phone}</span>
+                </a>
+              </li>
+            )}
+            {whatsappHref && (
+              <li>
+                <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={iconBtn}>
+                  <WhatsAppIcon />
+                  <span className="sr-only">Chat on WhatsApp (opens in a new tab)</span>
                 </a>
               </li>
             )}

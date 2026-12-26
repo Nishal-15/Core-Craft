@@ -12,6 +12,7 @@ import { palette } from "@/lib/themes";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { RouteTransition } from "@/components/layout/RouteTransition";
 import { Preloader } from "@/components/layout/Preloader";
@@ -76,6 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <Footer />
+        <WhatsAppFloat />
         <SmoothScroll />
         <RouteTransition />
         {beacon && (

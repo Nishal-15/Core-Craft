@@ -1,5 +1,5 @@
 /** Contact: email, phone (only when set) and the enquiry form, plus the Cal.com embed when configured. */
-import { siteConfig, phoneHref } from "@/site.config";
+import { siteConfig, phoneHref, whatsappHref } from "@/site.config";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { CalEmbed } from "@/components/contact/CalEmbed";
 import { SectionHeader } from "./SectionHeader";
@@ -33,6 +33,14 @@ export function Contact() {
                   <p className="spec mb-2">Phone</p>
                   <a href={phoneHref} className={detailClass}>
                     {siteConfig.phone}
+                  </a>
+                </div>
+              )}
+              {whatsappHref && (
+                <div>
+                  <p className="spec mb-2">WhatsApp</p>
+                  <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={detailClass}>
+                    Chat on WhatsApp<span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 </div>
               )}
