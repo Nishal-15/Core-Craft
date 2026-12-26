@@ -6,6 +6,7 @@ import { projects, getProject } from "@/data/projects";
 import { getService } from "@/data/services";
 import { buildMetadata } from "@/lib/seo";
 import { projectLd, breadcrumbLd } from "@/lib/jsonld";
+import { BackButton } from "@/components/ui/BackButton";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { CaseBanner, CaseMetaRow, CaseSpecList, CasePrimaryAction } from "@/components/work/CaseCard";
 import { FinalCta } from "@/components/sections/FinalCta";
@@ -51,13 +52,9 @@ export default async function CaseStudyPage({ params }: Props) {
       />
       <article className="relative z-10 pt-24 md:pt-28">
         <div className="container-grid">
-          <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="spec flex flex-wrap gap-2">
-              <li><Link href="/" className="hover:text-fg">Home</Link> <span aria-hidden="true">/</span></li>
-              <li><Link href="/#work" className="hover:text-fg">Work</Link> <span aria-hidden="true">/</span></li>
-              <li aria-current="page" className="text-fg">{p.title}</li>
-            </ol>
-          </nav>
+          <div className="mb-6">
+            <BackButton href="/#work" label="Back to work" />
+          </div>
           <div className="overflow-hidden rounded-[16px] border border-line bg-card">
             <CaseBanner project={p} />
             <div className="space-y-8 p-6 md:p-10">

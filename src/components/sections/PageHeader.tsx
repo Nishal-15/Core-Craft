@@ -1,5 +1,5 @@
-/** PageHeader: inner-page hero with breadcrumb, H1 and intro. */
-import Link from "next/link";
+/** PageHeader: inner-page hero with a back button, H1 and intro (breadcrumbs stay in JSON-LD only). */
+import { BackButton } from "@/components/ui/BackButton";
 import type { ReactNode } from "react";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { FadeIn } from "@/components/motion/FadeIn";
@@ -10,26 +10,16 @@ type Crumb = { name: string; path: string };
 
 export function PageHeader({ title, intro, crumbs, children }: { title: ReactNode; intro?: ReactNode; crumbs: Crumb[]; children?: ReactNode }) {
   const all = [{ name: "Home", path: "/" }, ...crumbs];
+  const parent = all.length > 1 ? all[all.length - 2] : undefined;
   return (
     <header className="relative z-10 pb-12 pt-28 md:pb-16 md:pt-36">
       <JsonLd data={breadcrumbLd(all)} />
       <div className="container-grid">
-        <nav aria-label="Breadcrumb" className="mb-8">
-          <ol className="spec flex flex-wrap items-center gap-2">
-            {all.map((c, i) => (
-              <li key={c.path} className="flex items-center gap-2">
-                {i < all.length - 1 ? (
-                  <>
-                    <Link href={c.path} className="hover:text-fg">{c.name}</Link>
-                    <span aria-hidden="true">/</span>
-                  </>
-                ) : (
-                  <span aria-current="page" className="text-fg">{c.name}</span>
-                )}
-              </li>
-            ))}
-          </ol>
-        </nav>
+        {parent && (
+          <div className="mb-8">
+            <BackButton href={parent.path} label={`Back to ${parent.name.toLowerCase()}`} />
+          </div>
+        )}
         <SplitReveal as="h1" className="max-w-[18ch] text-[length:var(--text-display-lg)] ">
           {title}
         </SplitReveal>

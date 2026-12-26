@@ -1,0 +1,43 @@
+# Builds the static site and deploys it to Cloudflare Pages (project: corecraftworks)
+# on every push to main. Needs these repository secrets (GitHub → Settings →
+# Secrets and variables → Actions):
+#   CLOUDFLARE_API_TOKEN      API token with "Cloudflare Pages: Edit" permission
+#   CLOUDFLARE_ACCOUNT_ID     Cloudflare account ID
+#   NEXT_PUBLIC_CONTACT_PHONE Contact number shown on the site (optional)
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        run: npm run build
+        env:
+          NEXT_PUBLIC_SITE_URL: https://corecraftworks.pages.dev
+          NEXT_PUBLIC_CONTACT_PHONE: ${{ secrets.NEXT_PUBLIC_CONTACT_PHONE }}
+
+      - name: Deploy
+        run: npx wrangler pages deploy out --project-name corecraftworks --branch main --commit-dirty=true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
