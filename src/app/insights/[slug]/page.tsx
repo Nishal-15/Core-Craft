@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { articles, getArticle, formatDate } from "@/lib/insights";
+import { articles, getArticle } from "@/lib/insights";
 import { buildMetadata } from "@/lib/seo";
 import { articleLd } from "@/lib/jsonld";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -40,11 +40,7 @@ export default async function ArticlePage({ params }: Props) {
             { name: a.title, path: `/insights/${a.slug}` },
           ]}
           title={a.title}
-        >
-          <p className="spec mt-8">
-            By Core Craft · <time dateTime={a.date}>{formatDate(a.date)}</time> · {a.readingMinutes} min read
-          </p>
-        </PageHeader>
+        />
         <div className="container-grid relative z-10 pb-20">
           <div className="max-w-3xl">
               <aside aria-label="Summary" className="mb-14 rounded-[16px] border border-line bg-card p-7 md:p-9">
