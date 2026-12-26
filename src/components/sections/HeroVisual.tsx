@@ -390,24 +390,15 @@ export function HeroVisual() {
             key={name}
             type="button"
             aria-pressed={i === active}
-            onClick={() => setActive(i)}
+            onClick={() => {
+              setActive(i);
+              setUserPaused(true);
+            }}
             className={`${controlClass} px-3 ${i === active ? "border-fg bg-fg text-base" : "border-line text-muted hover:border-muted hover:text-fg"}`}
           >
             {name}
           </button>
         ))}
-        {!reduced && (
-          <button
-            type="button"
-            onClick={() => setUserPaused((v) => !v)}
-            aria-label={userPaused ? "Play slideshow" : "Pause slideshow"}
-            className={`${controlClass} w-8 border-line text-muted hover:border-muted hover:text-fg`}
-          >
-            <svg viewBox="0 0 12 12" fill="currentColor" className="h-3 w-3" aria-hidden="true">
-              {userPaused ? <path d="M3 2l7 4-7 4z" /> : <path d="M3 2h2v8H3zM7 2h2v8H7z" />}
-            </svg>
-          </button>
-        )}
       </div>
     </div>
   );
