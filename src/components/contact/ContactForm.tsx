@@ -12,6 +12,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { siteConfig } from "@/site.config";
 import { ArrowRight } from "@/components/ui/Icons";
+import { SelectMenu } from "./SelectMenu";
 
 type Fields = { name: string; email: string; website: string; service: string; message: string };
 type Errors = Partial<Record<keyof Fields | "turnstile", string>>;
@@ -202,12 +203,16 @@ export function ContactForm() {
             <FieldError k="website" />
           </div>
           <div>
-            <label htmlFor={`${uid}-service`} className="text-[0.9375rem] font-medium">I&apos;m interested in</label>
-            <select id={`${uid}-service`} name="service" value={fields.service} onChange={set("service")} className={`${inputCls("service")} appearance-none`}>
-              {SERVICES.map((s) => (
-                <option key={s} value={s}>{s}</option>
-              ))}
-            </select>
+            <span id={`${uid}-service-label`} className="text-[0.9375rem] font-medium">I&apos;m interested in</span>
+            <SelectMenu
+              id={`${uid}-service`}
+              name="service"
+              labelId={`${uid}-service-label`}
+              options={SERVICES}
+              value={fields.service}
+              onChange={(v) => set("service")({ target: { value: v } })}
+              className={inputCls("service")}
+            />
           </div>
         </div>
 
