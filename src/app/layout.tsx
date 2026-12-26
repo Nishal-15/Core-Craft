@@ -42,11 +42,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: themes.paper.base },
-    { media: "(prefers-color-scheme: dark)", color: themes.ink.base },
-  ],
-  colorScheme: "light dark",
+  themeColor: themes.paper.base,
+  colorScheme: "light",
 };
 
 /*
@@ -55,10 +52,10 @@ export const viewport: Viewport = {
  *    session, no #section in the URL, motion allowed); otherwise hides it
  *    via `cc-no-preload`.
  *  - marks the screen as "covered" so hero reveals wait for the preloader.
- *  - applies the colour theme: the visitor's saved choice (localStorage
- *    "cc-theme"), otherwise their system setting, so there is no flash.
+ *  - applies the colour theme: light (paper) by default, dark (ink) only
+ *    when the visitor chose it with the toggle (localStorage "cc-theme").
  */
-const bootScript = `(function(){try{var d=document.documentElement;var t=localStorage.getItem('cc-theme');if(t!=='paper'&&t!=='ink'){t=matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper'}d.setAttribute('data-theme',t)}catch(e){}try{var d=document.documentElement;var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(location.pathname!=='/'||location.hash||r||sessionStorage.getItem('cc-preloaded')){d.classList.add('cc-no-preload')}else{window.__ccCovered=true}}catch(e){document.documentElement.classList.add('cc-no-preload')}})();`;
+const bootScript = `(function(){try{var d=document.documentElement;var t=localStorage.getItem('cc-theme');if(t!=='ink'){t='paper'}d.setAttribute('data-theme',t)}catch(e){}try{var d=document.documentElement;var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(location.pathname!=='/'||location.hash||r||sessionStorage.getItem('cc-preloaded')){d.classList.add('cc-no-preload')}else{window.__ccCovered=true}}catch(e){document.documentElement.classList.add('cc-no-preload')}})();`;
 
 const beacon = process.env.NEXT_PUBLIC_CF_BEACON_TOKEN;
 
