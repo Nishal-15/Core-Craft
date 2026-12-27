@@ -5,7 +5,7 @@
  */
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { FadeIn } from "@/components/motion/FadeIn";
-import { BookCallButton, CallButton } from "@/components/ui/Buttons";
+import { BookCallButton } from "@/components/ui/Buttons";
 import { HeroVisual } from "./HeroVisual";
 
 export function Hero() {
@@ -28,7 +28,6 @@ export function Hero() {
             </FadeIn>
             <FadeIn className="mt-8 flex flex-wrap gap-3" delay={0.4}>
               <BookCallButton magnetic />
-              <CallButton />
             </FadeIn>
           </div>
 

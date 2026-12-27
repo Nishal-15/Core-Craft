@@ -41,9 +41,12 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       return;
     }
 
+    // Dark grows from the button (top); light grows back from the exact opposite point (bottom).
     const rect = e.currentTarget.getBoundingClientRect();
-    const x = rect.left + rect.width / 2;
-    const y = rect.top + rect.height / 2;
+    const bx = rect.left + rect.width / 2;
+    const by = rect.top + rect.height / 2;
+    const x = next === "ink" ? bx : innerWidth - bx;
+    const y = next === "ink" ? by : innerHeight - by;
     const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
 
     root.classList.add("cc-theme-switching");
