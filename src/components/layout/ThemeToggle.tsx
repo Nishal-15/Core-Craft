@@ -4,7 +4,8 @@
  * The boot script in layout.tsx applies the saved or system theme before
  * first paint; this button flips it and remembers the choice.
  */
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
+import { flushSync } from "react-dom";
 
 type Theme = "paper" | "ink";
 
@@ -15,16 +16,47 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     setTheme(document.documentElement.getAttribute("data-theme") === "ink" ? "ink" : "paper");
   }, []);
 
-  const toggle = () => {
-    const next: Theme = theme === "ink" ? "paper" : "ink";
-    const root = document.documentElement;
-    root.classList.add("cc-theme-switching");
-    root.setAttribute("data-theme", next);
+  const apply = (next: Theme) => {
+    document.documentElement.setAttribute("data-theme", next);
     try {
       localStorage.setItem("cc-theme", next);
     } catch {}
-    setTheme(next);
-    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("cc-theme-switching")));
+    flushSync(() => setTheme(next));
+  };
+
+  /**
+   * Telegram-style switch: the new theme grows as a circle from the button.
+   * Uses the View Transitions API; browsers without it, or visitors who
+   * prefer reduced motion, get an instant switch.
+   */
+  const toggle = (e: MouseEvent<HTMLButtonElement>) => {
+    const next: Theme = theme === "ink" ? "paper" : "ink";
+    const root = document.documentElement;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!document.startViewTransition || reduced) {
+      root.classList.add("cc-theme-switching");
+      apply(next);
+      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("cc-theme-switching")));
+      return;
+    }
+
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+
+    root.classList.add("cc-theme-switching");
+    const transition = document.startViewTransition(() => apply(next));
+    transition.ready
+      .then(() => {
+        root.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+          { duration: 650, easing: "cubic-bezier(0.65, 0, 0.35, 1)", pseudoElement: "::view-transition-new(root)" }
+        );
+      })
+      .catch(() => {});
+    transition.finished.finally(() => root.classList.remove("cc-theme-switching"));
   };
 
   const dark = theme === "ink";

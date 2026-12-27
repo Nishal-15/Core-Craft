@@ -323,3 +323,13 @@ html.cc-no-preload .preloader { display: none !important; }
 
 /* Theme switch: no colour transitions while the theme flips. */
 html.cc-theme-switching, html.cc-theme-switching * { transition: none !important; }
+
+/* Theme switch reveal (ThemeToggle): the JS animates the new snapshot's clip-path;
+   both snapshots stay fully opaque, with no default cross-fade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) { z-index: 2; }
+::view-transition-old(root) { z-index: 1; }
