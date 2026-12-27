@@ -5,7 +5,8 @@
  *   fields via aria-describedby, plus an error summary that receives focus.
  * - Spam protection: Cloudflare Turnstile (loaded lazily when the form is
  *   near the viewport) + a hidden honeypot field.
- * - Posts JSON to the Pages Function at /api/contact (Turnstile check → Resend).
+ * - Sends through Web3Forms when NEXT_PUBLIC_WEB3FORMS_KEY is set; otherwise
+ *   posts to the Pages Function at /api/contact (Turnstile check → Resend).
  * - If the function is unreachable, offers a prefilled mailto fallback.
  *   Without JavaScript, a <noscript> note points to the email address.
  */
@@ -20,6 +21,8 @@ type Status = "idle" | "sending" | "sent" | "failed";
 
 const SERVICES = ["Free site audit", "Custom website", "Full-stack web app", "UI/UX design", "E-commerce store", "Maintenance & SEO", "GEO", "Not sure yet"];
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
+/** Web3Forms access key (public by design). When set, the form posts straight to Web3Forms. */
+const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "";
 
 type TurnstileApi = {
   render: (el: HTMLElement, opts: Record<string, unknown>) => string;
@@ -104,13 +107,35 @@ export function ContactForm() {
     setStatus("sending");
     const honeypot = (new FormData(e.currentTarget).get("company_fax") as string) || "";
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...fields, company_fax: honeypot, turnstileToken: token }),
-      });
-      const data = (await res.json().catch(() => ({}))) as { ok?: boolean };
-      if (!res.ok || !data.ok) throw new Error(String(res.status));
+      if (WEB3FORMS_KEY) {
+        if (honeypot) return setStatus("sent"); // bot: pretend success
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject: `${fields.service}: ${fields.name.trim()}`,
+            from_name: "Core Craft website",
+            replyto: fields.email.trim(),
+            name: fields.name.trim(),
+            email: fields.email.trim(),
+            website: fields.website.trim() || "-",
+            interested_in: fields.service,
+            message: fields.message.trim(),
+            botcheck: false,
+          }),
+        });
+        const data = (await res.json().catch(() => ({}))) as { success?: boolean };
+        if (!res.ok || !data.success) throw new Error(String(res.status));
+      } else {
+        const res = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...fields, company_fax: honeypot, turnstileToken: token }),
+        });
+        const data = (await res.json().catch(() => ({}))) as { ok?: boolean };
+        if (!res.ok || !data.ok) throw new Error(String(res.status));
+      }
       setStatus("sent");
     } catch {
       setStatus("failed");

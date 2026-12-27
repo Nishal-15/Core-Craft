@@ -4,6 +4,7 @@
 #   CLOUDFLARE_API_TOKEN      API token with "Cloudflare Pages: Edit" permission
 #   CLOUDFLARE_ACCOUNT_ID     Cloudflare account ID
 #   NEXT_PUBLIC_CONTACT_PHONE Contact number shown on the site (optional)
+#   NEXT_PUBLIC_WEB3FORMS_KEY Web3Forms access key for the contact form
 name: Deploy to Cloudflare Pages
 
 on:
@@ -35,6 +36,7 @@ jobs:
         env:
           NEXT_PUBLIC_SITE_URL: https://corecraftworks.pages.dev
           NEXT_PUBLIC_CONTACT_PHONE: ${{ secrets.NEXT_PUBLIC_CONTACT_PHONE }}
+          NEXT_PUBLIC_WEB3FORMS_KEY: ${{ secrets.NEXT_PUBLIC_WEB3FORMS_KEY }}
 
       - name: Deploy
         run: npx wrangler pages deploy out --project-name corecraftworks --branch main --commit-dirty=true
