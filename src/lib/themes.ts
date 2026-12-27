@@ -7,8 +7,8 @@
  *   paper:   fg on base 16.6:1 · muted on base 6.1:1 · muted on card 5.4:1
  *            on-accent on accent 6.1:1 · warn on base 5.6:1
  *            band: fg on band 16:1 · accentText on band 5.2:1
- *   ink:     fg on base 15.9:1 · muted on base 7.4:1 · accentText on base 6.3:1
- *            on-accent on accent 5.6:1 · warn on base 9.1:1
+ *   ink:     fg on base 16.7:1 · muted on base 7.1:1 · accentText on base 6.9:1
+ *            on-accent on accent 5.5:1 · warn on base 8.9:1
  *   emerald: fg on base 15.6:1 · muted on base 7.6:1 · accentText on base 7.1:1
  *            on-accent on accent 5.1:1
  */
@@ -71,21 +71,21 @@ export const themes = {
     posterTints: { drkc: "#B3122A", "lift-arc": "#C2551B", "ahankara-studios": "#1F5C4A" },
     scheme: "dark",
   },
-  /** Dark counterpart of paper: warm charcoal, paper text, crimson accent (the site's dark mode). */
+  /** Dark mode: space black with a faint warm tint, clean white text, crimson accent. */
   ink: {
-    base: "#141312",
-    fg: "#F1EDE6",
-    card: "#1E1C1A",
-    line: "#312E2A",
-    muted: "#A8A299",
+    base: "#0B0B0C",
+    fg: "#EEECE8",
+    card: "#161617",
+    line: "#2B2B2D",
+    muted: "#9E9B96",
     accent: "#C21B33",
     accentText: "#F0707F",
     onAccent: "#F7F4EF",
     warn: "#E0A33A",
     live: "#4CAF7A",
     ongoing: "#E0A33A",
-    band: { base: "#0C0B0A", fg: "#F1EDE6", card: "#171513", line: "#2A2724", muted: "#A8A299", accentText: "#F0707F", warn: "#E0A33A" },
-    tints: { drkc: "#3A2A28", "lift-arc": "#3A3226", "ahankara-studios": "#25332B" },
+    band: { base: "#111112", fg: "#EEECE8", card: "#19191B", line: "#2B2B2D", muted: "#9E9B96", accentText: "#F0707F", warn: "#E0A33A" },
+    tints: { drkc: "#2A1E1E", "lift-arc": "#2A251D", "ahankara-studios": "#1C2621" },
     posterTints: { drkc: "#B3122A", "lift-arc": "#C2551B", "ahankara-studios": "#1F5C4A" },
     scheme: "dark",
   },

@@ -81,29 +81,31 @@
   --glow: 237 235 228;
 }
 
-/* Theme: ink. The dark counterpart of paper: warm charcoal, paper text, crimson accent. */
+/* Theme: ink (dark mode). Space black with a faint warm tint, clean white text,
+   crimson accent. The band (footer) is a touch lighter than the page, with a hairline. */
 [data-theme="ink"] {
   color-scheme: dark;
-  --c-base: #141312;
-  --c-fg: #f1ede6;
-  --c-card: #1e1c1a;
-  --c-line: #312e2a;
-  --c-muted: #a8a299;
+  --c-base: #0b0b0c;
+  --c-fg: #eeece8;
+  --c-card: #161617;
+  --c-line: #2b2b2d;
+  --c-muted: #9e9b96;
   --c-accent: #c21b33;
   --c-accent-text: #f0707f;
   --c-on-accent: #f7f4ef;
   --c-warn: #e0a33a;
   --c-live: #4caf7a;
   --c-ongoing: #e0a33a;
-  --band-base: #0c0b0a;
-  --band-fg: #f1ede6;
-  --band-card: #171513;
-  --band-line: #2a2724;
-  --band-muted: #a8a299;
+  --band-base: #111112;
+  --band-fg: #eeece8;
+  --band-card: #19191b;
+  --band-line: #2b2b2d;
+  --band-muted: #9e9b96;
   --band-accent-text: #f0707f;
   --band-warn: #e0a33a;
-  --glow: 241 237 230;
+  --glow: 238 236 232;
 }
+[data-theme="ink"] footer.band { border-top: 1px solid var(--band-line); }
 
 /* Inverse band (footer, final CTA): every utility inside re-resolves. */
 .band {
