@@ -98,7 +98,12 @@ export const phoneHref = siteConfig.phone ? `tel:${siteConfig.phone.replace(/[^\
 
 /** WhatsApp chat link from the same number (a 10-digit number is treated as Indian, +91). */
 const waDigits = siteConfig.phone.replace(/\D/g, "");
-export const whatsappHref = waDigits ? `https://wa.me/${waDigits.length === 10 ? `91${waDigits}` : waDigits}` : "";
+/** Message prefilled in the visitor's WhatsApp chat box (they can edit it before sending). */
+export const whatsappMessage =
+  "Hi Core Craft, I found you through your website and I'd like to discuss a project for my business. Could you share the next steps?";
+export const whatsappHref = waDigits
+  ? `https://wa.me/${waDigits.length === 10 ? `91${waDigits}` : waDigits}?text=${encodeURIComponent(whatsappMessage)}`
+  : "";
 
 /** Absolute URL helper for metadata and JSON-LD. */
 export const absoluteUrl = (path = "/") => `${siteConfig.url}${path === "/" ? "" : path}`;
